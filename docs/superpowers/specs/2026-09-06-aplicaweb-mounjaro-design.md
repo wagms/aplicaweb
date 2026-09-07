@@ -31,13 +31,17 @@ Notificação push ou por e-mail, exportação de relatório, registro de efeito
 
 Postgres via Prisma.
 
-**Usuario** — `id`, `nome`, `email` (único), `senhaHash`, `papel` (`ADMIN` | `USUARIO`), `ativo`, `criadoEm`
+**Usuario** — `id`, `nome`, `email` (único), `senhaHash`, `papel` (`ADMIN` | `USUARIO`), `ativo`, `precisaTrocarSenha`, `criadoEm`
+
+`precisaTrocarSenha` nasce verdadeiro em toda conta criada por administrador, inclusive na do seed. Enquanto for verdadeiro, o usuário entra mas é levado direto para a troca de senha e nenhuma outra tela responde — a senha temporária nunca vira permanente por esquecimento.
 
 **Sessao** — `token`, `usuarioId`, `expiraEm`
 
 **Configuracao** (1:1 com Usuario) — `frequenciaDias` (7 / 14 / 21 / 28 / livre), `descansoMinimoDias` (padrão 28), `pesoInicialKg`, `pesoMetaKg`
 
-**Local** — `id`, `usuarioId`, `nome`, `ativo`, `ordem`
+**Local** — `id`, `usuarioId`, `nome`, `zona`, `ativo`, `ordem`
+
+`zona` é uma das seis regiões desenhadas no mapa do corpo: `BRACO_ESQ`, `BRACO_DIR`, `ABDOMEN_ESQ`, `ABDOMEN_DIR`, `COXA_ESQ`, `COXA_DIR`. É o que liga o local cadastrado à sua posição no desenho. O `nome` continua livre ("coxa direita, mais acima"), a `zona` só diz onde acende no mapa. Duas zonas iguais são permitidas — o mapa mostra a de menor descanso.
 
 **Aplicacao** — `id`, `usuarioId`, `localId`, `aplicadaEm` (timestamp), `doseMg`, `observacao`
 
@@ -80,9 +84,11 @@ Com 5 locais e dose semanal, cada local volta a cada 35 dias — folga de 7 dias
 
 ```
 perdaTotal    = pesoInicial - pesoAtual
-perdaSemana   = pesoAtual - peso da pesagem mais próxima de 7 dias atrás
+perdaSemana   = peso da pesagem mais próxima de 7 dias atrás - pesoAtual
 progressoMeta = (pesoInicial - pesoAtual) / (pesoInicial - pesoMeta), limitado a 0–100%
 ```
+
+Nos três casos, valor positivo significa peso perdido e negativo significa peso ganho — o mesmo sinal em toda a interface.
 
 `pesoAtual` é a pesagem mais recente. Com menos de duas pesagens, `perdaSemana` não é exibida em vez de mostrar zero. Meta ultrapassada mostra 100% e a diferença excedente em texto.
 
@@ -107,8 +113,11 @@ Gráfico de peso ao longo do tempo com a linha da meta. Perda na semana, perda t
 ### Ajustes
 Frequência, peso inicial, meta, cadastro e edição de locais, tema, troca de senha.
 
+### Trocar senha obrigatória
+Tela única exibida logo após o login enquanto `precisaTrocarSenha` for verdadeiro. Pede a nova senha duas vezes, mínimo de 8 caracteres, e recusa repetir a senha temporária. Enquanto não for concluída, qualquer outra rota redireciona para cá.
+
 ### Admin (apenas papel `ADMIN`)
-Lista de usuários. Criar conta (nome, e-mail, senha inicial, papel). Promover, rebaixar, desativar, resetar senha. Não dá acesso a aplicações ou pesagens de outros usuários.
+Lista de usuários. Criar conta (nome, e-mail, senha temporária, papel). Promover, rebaixar, desativar, resetar senha. Toda conta criada e toda senha resetada marcam `precisaTrocarSenha`. Não dá acesso a aplicações ou pesagens de outros usuários.
 
 ### Navegação
 Celular: barra fixa inferior (Início / Registrar / Progresso / Ajustes). Computador: barra lateral com a mesma estrutura; Início e Progresso lado a lado. Um layout adaptado, não dois apps.
@@ -141,7 +150,9 @@ src/
 ```
 
 ### Segurança
-Toda consulta filtra pelo usuário da sessão. Nenhuma rota aceita id de usuário vindo do cliente. Rotas de admin verificam o papel no servidor, não apenas escondem o botão. O primeiro admin nasce de um script de seed. Não existe rota pública de cadastro.
+Toda consulta filtra pelo usuário da sessão. Nenhuma rota aceita id de usuário vindo do cliente. Rotas de admin verificam o papel no servidor, não apenas escondem o botão. Não existe rota pública de cadastro.
+
+O primeiro admin nasce de um script de seed que lê `ADMIN_EMAIL` e `ADMIN_SENHA` de `.env.local`, arquivo listado no `.gitignore`. Nenhuma credencial aparece em arquivo versionado. A senha inicial é temporária: o seed marca `precisaTrocarSenha`, então o primeiro login já exige a definitiva. No banco fica apenas o hash Argon2.
 
 ### Erros
 Validação com Zod na borda. Mensagens em português dizendo o que fazer, não o que falhou. Tela vazia convida à ação.
