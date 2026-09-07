@@ -49,3 +49,6 @@ next-env.d.ts
 
 # pasta de planejamento interna, nao deve ser versionada
 .superpowers/
+
+# cliente gerado pelo Prisma
+/gerado/

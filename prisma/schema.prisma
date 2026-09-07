@@ -1,0 +1,105 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../gerado/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Papel {
+  ADMIN
+  USUARIO
+}
+
+enum Zona {
+  BRACO_ESQ
+  BRACO_DIR
+  ABDOMEN_ESQ
+  ABDOMEN_DIR
+  COXA_ESQ
+  COXA_DIR
+}
+
+model Usuario {
+  id                 String   @id @default(cuid())
+  nome               String
+  email              String   @unique
+  senhaHash          String
+  papel              Papel    @default(USUARIO)
+  ativo              Boolean  @default(true)
+  precisaTrocarSenha Boolean  @default(true)
+  criadoEm           DateTime @default(now())
+
+  configuracao Configuracao?
+  sessoes      Sessao[]
+  locais       Local[]
+  aplicacoes   Aplicacao[]
+  pesagens     Pesagem[]
+}
+
+model Sessao {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  usuarioId String
+  expiraEm  DateTime
+  criadaEm  DateTime @default(now())
+
+  usuario Usuario @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+
+  @@index([usuarioId])
+}
+
+model Configuracao {
+  id                 String @id @default(cuid())
+  usuarioId          String @unique
+  frequenciaDias     Int    @default(7)
+  descansoMinimoDias Int    @default(28)
+  pesoInicialKg      Float?
+  pesoMetaKg         Float?
+
+  usuario Usuario @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+}
+
+model Local {
+  id        String  @id @default(cuid())
+  usuarioId String
+  nome      String
+  zona      Zona
+  ativo     Boolean @default(true)
+  ordem     Int
+
+  usuario    Usuario     @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  aplicacoes Aplicacao[]
+
+  @@index([usuarioId])
+}
+
+model Aplicacao {
+  id         String   @id @default(cuid())
+  usuarioId  String
+  localId    String
+  aplicadaEm DateTime
+  doseMg     Float
+  observacao String?
+  criadaEm   DateTime @default(now())
+
+  usuario Usuario  @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  local   Local    @relation(fields: [localId], references: [id], onDelete: Restrict)
+  pesagem Pesagem?
+
+  @@index([usuarioId, aplicadaEm])
+}
+
+model Pesagem {
+  id          String   @id @default(cuid())
+  usuarioId   String
+  medidaEm    DateTime
+  pesoKg      Float
+  aplicacaoId String?  @unique
+
+  usuario   Usuario    @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+  aplicacao Aplicacao? @relation(fields: [aplicacaoId], references: [id], onDelete: Cascade)
+
+  @@index([usuarioId, medidaEm])
+}
