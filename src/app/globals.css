@@ -1,49 +1,254 @@
+/* ==========================================================================
+   Tokens de cor — modo claro (padrão) e modo escuro (media query e/ou
+   `data-tema` escolhido pelo usuário via SeletorTema)
+   ========================================================================== */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --fundo: #eef0ec;
+  --fundo-elevado: #e5e8e3;
+  --texto: #14262b;
+  --texto-suave: #4d6168;
+  --acento: #0e6b62;
+  --acento-contraste: #ffffff;
+  --pele: #e4cfc2;
+  --alerta: #b5651d;
+  --linha: #d3d8d2;
+
+  /* Tipografia: Bricolage Grotesque em números e títulos, Archivo em texto */
+  --fonte-titulo: var(--fonte-bricolage), system-ui, sans-serif;
+  --fonte-texto: var(--fonte-archivo), system-ui, sans-serif;
+
+  --passo: 0.5rem;
+  --raio: 10px;
+  --largura-texto: 62ch;
 }
 
+/* Segue a preferência do sistema operacional, a menos que o usuário tenha
+   escolhido "claro" explicitamente. */
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  :root:not([data-tema='claro']) {
+    --fundo: #101e22;
+    --fundo-elevado: #17282d;
+    --texto: #eef0ec;
+    --texto-suave: #9db0b3;
+    --acento: #4fb3a3;
+    --acento-contraste: #0b171a;
+    --pele: #d8c3b6;
+    --alerta: #e39a4e;
+    --linha: #26383d;
   }
 }
 
-html {
-  height: 100%;
+/* Escolha explícita do usuário (SeletorTema / ScriptTema), independe do
+   sistema. */
+:root[data-tema='escuro'] {
+  --fundo: #101e22;
+  --fundo-elevado: #17282d;
+  --texto: #eef0ec;
+  --texto-suave: #9db0b3;
+  --acento: #4fb3a3;
+  --acento-contraste: #0b171a;
+  --pele: #d8c3b6;
+  --alerta: #e39a4e;
+  --linha: #26383d;
 }
 
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+/* ==========================================================================
+   Reset e elementos base
+   ========================================================================== */
 
 * {
   box-sizing: border-box;
-  padding: 0;
+}
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: var(--fonte-texto);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
   margin: 0;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+h1 {
+  font-size: 1.75rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+p {
+  max-width: var(--largura-texto);
+}
+
+a {
+  color: var(--acento);
+}
+
+:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Formulários e botões
+   ========================================================================== */
+
+button {
+  font: inherit;
+  border: 1px solid transparent;
+  border-radius: var(--raio);
+  padding: 0.7rem 1.1rem;
+  background: var(--acento);
+  color: var(--acento-contraste);
+  cursor: pointer;
+}
+
+button[disabled] {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.formulario {
+  display: grid;
+  gap: calc(var(--passo) * 0.75);
+  max-width: 26rem;
+}
+
+.formulario label {
+  color: var(--texto-suave);
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  background: var(--fundo-elevado);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  padding: 0.6rem 0.7rem;
+}
+
+/* DESVIO do brief (Step 5): o brief literal usa var(--alerta) aqui, mas
+   --alerta é o âmbar reservado exclusivamente para "local ainda não
+   descansou o mínimo" (CLAUDE.md e spec, linha 127). Erro de formulário
+   usa peso e cor de texto normal em vez de uma cor nova — ver relatório da
+   Task 9 para a decisão completa e pedido de confirmação. */
+.erro {
+  color: var(--texto);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Tela de login
+   ========================================================================== */
+
+.entrar {
+  max-width: 26rem;
+  margin: 0 auto;
+  padding: 3rem 1.25rem;
+}
+
+.entrar__linha {
+  color: var(--texto-suave);
+}
+
+/* ==========================================================================
+   Seletor de tema
+   ========================================================================== */
+
+.seletor-tema {
+  display: flex;
+  gap: 1rem;
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  padding: 0.75rem 1rem;
+}
+
+.seletor-tema label {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* ==========================================================================
+   Casca das telas autenticadas: navegação + área de conteúdo
+   ========================================================================== */
+
+.casca {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+}
+
+.conteudo {
+  padding: 1.25rem 1.25rem 1.5rem;
+  max-width: 68rem;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.navegacao {
+  order: 2;
+  display: flex;
+  justify-content: space-around;
+  gap: 0.25rem;
+  padding: 0.5rem 0.5rem calc(0.5rem + env(safe-area-inset-bottom));
+  background: var(--fundo-elevado);
+  border-top: 1px solid var(--linha);
+}
+
+.navegacao__item {
+  color: var(--texto-suave);
+  text-decoration: none;
+  padding: 0.5rem 0.6rem;
+  border-radius: var(--raio);
+  font-size: 0.9rem;
+}
+
+.navegacao__item[aria-current='page'] {
+  color: var(--acento);
+  background: var(--fundo);
+}
+
+/* A partir de 960px a navegação vira lateral fixa em vez de barra inferior. */
+@media (min-width: 60rem) {
+  .casca {
+    grid-template-rows: none;
+    grid-template-columns: 14rem 1fr;
+  }
+
+  .navegacao {
+    order: 0;
+    flex-direction: column;
+    justify-content: flex-start;
+    border-top: none;
+    border-right: 1px solid var(--linha);
+    padding: 1.5rem 1rem;
+  }
+
+  .conteudo {
+    padding: 2rem;
+  }
+}
+
+/* ==========================================================================
+   Movimento reduzido — respeita a preferência do sistema
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }
