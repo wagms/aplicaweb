@@ -320,3 +320,52 @@ textarea {
 .trilho--vazio {
   color: var(--texto-suave);
 }
+
+/* ==========================================================================
+   Mapa do corpo — elemento assinatura: locais de aplicação preenchidos
+   conforme o tempo de descanso; âmbar marca a zona ainda não elegível
+   ========================================================================== */
+
+.mapa {
+  display: flex;
+  justify-content: center;
+}
+
+.mapa__desenho {
+  width: 100%;
+  max-width: 15rem;
+  height: auto;
+}
+
+.mapa__silhueta {
+  fill: var(--fundo-elevado);
+  stroke: var(--linha);
+  stroke-width: 1;
+}
+
+.mapa__anel {
+  fill: none;
+  stroke: var(--linha);
+  stroke-width: 1.5;
+}
+
+.mapa__nivel {
+  fill: var(--pele);
+}
+
+.mapa__zona[data-elegivel='true'] .mapa__nivel {
+  fill: var(--acento);
+}
+
+.mapa__zona[data-elegivel='false'] .mapa__anel {
+  stroke: var(--alerta);
+}
+
+.mapa__zona[role='button'] {
+  cursor: pointer;
+}
+
+.mapa__zona[data-selecionado='true'] .mapa__anel {
+  stroke: var(--texto);
+  stroke-width: 3;
+}
