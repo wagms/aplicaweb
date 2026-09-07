@@ -1,0 +1,38 @@
+import { describe, it, expect } from 'vitest'
+import { diasEntre, somarDias } from './datas'
+
+describe('diasEntre', () => {
+  it('conta dias-calendário, não períodos de 24 horas', () => {
+    const noite = new Date('2026-09-06T23:00:00-03:00')
+    const manha = new Date('2026-09-07T07:00:00-03:00')
+    expect(diasEntre(noite, manha)).toBe(1)
+  })
+
+  it('trata o mesmo dia como zero', () => {
+    const cedo = new Date('2026-09-06T06:00:00-03:00')
+    const tarde = new Date('2026-09-06T22:00:00-03:00')
+    expect(diasEntre(cedo, tarde)).toBe(0)
+  })
+
+  it('usa o fuso de Brasília e não o UTC', () => {
+    // 02:00 UTC do dia 7 ainda é dia 6 em Brasília
+    const a = new Date('2026-09-06T12:00:00-03:00')
+    const b = new Date('2026-09-07T02:00:00Z')
+    expect(diasEntre(a, b)).toBe(0)
+  })
+
+  it('devolve negativo quando o fim é anterior ao início', () => {
+    const a = new Date('2026-09-10T12:00:00-03:00')
+    const b = new Date('2026-09-07T12:00:00-03:00')
+    expect(diasEntre(a, b)).toBe(-3)
+  })
+})
+
+describe('somarDias', () => {
+  it('avança a data preservando o horário', () => {
+    const base = new Date('2026-09-06T14:30:00-03:00')
+    expect(somarDias(base, 7).toISOString()).toBe(
+      new Date('2026-09-13T14:30:00-03:00').toISOString(),
+    )
+  })
+})
