@@ -1,6 +1,21 @@
-import { describe, it, expect } from 'vitest'
-import { destinoPermitido } from './guarda'
+import { describe, it, expect, vi } from 'vitest'
+import { destinoPermitido, exigirAdmin, exigirUsuario } from './guarda'
 import type { UsuarioSessao } from './sessao'
+
+// Mocks usados só pelo bloco "exigirAdmin / exigirUsuario" abaixo: provam que cada
+// wrapper avalia a rota representativa certa (admin/usuário), sem exercitar cookies
+// nem banco de verdade.
+vi.mock('./sessao', () => ({
+  lerSessao: vi.fn(),
+}))
+vi.mock('next/navigation', () => ({
+  redirect: vi.fn((rota: string) => {
+    throw new Error(`REDIRECT:${rota}`)
+  }),
+}))
+
+import { lerSessao } from './sessao'
+import { redirect } from 'next/navigation'
 
 const comum: UsuarioSessao = {
   id: 'u1',
@@ -64,5 +79,21 @@ describe('destinoPermitido', () => {
       permitido: false,
       redirecionarPara: '/inicio',
     })
+  })
+})
+
+describe('exigirAdmin / exigirUsuario', () => {
+  it('exigirAdmin nega usuário comum e redireciona para /inicio', async () => {
+    vi.mocked(lerSessao).mockResolvedValue(comum)
+
+    await expect(exigirAdmin()).rejects.toThrow('REDIRECT:/inicio')
+    expect(redirect).toHaveBeenCalledWith('/inicio')
+  })
+
+  it('exigirUsuario libera o mesmo usuário comum sem redirecionar', async () => {
+    vi.mocked(lerSessao).mockResolvedValue(comum)
+
+    await expect(exigirUsuario()).resolves.toEqual(comum)
+    expect(redirect).not.toHaveBeenCalled()
   })
 })

@@ -47,13 +47,22 @@ async function exigirAcesso(rota: string): Promise<UsuarioSessao> {
     redirect(destino.redirecionarPara!)
   }
 
-  return usuario!
+  // Garantia local: destinoPermitido só devolve permitido:true para visitante sem
+  // sessão em rota pública, e nem '/inicio' nem '/admin' são públicas — mas a
+  // checagem explícita não depende de decorar esse invariante à distância.
+  if (!usuario) {
+    redirect('/entrar')
+  }
+
+  return usuario
 }
 
+/** '/inicio' representa a classe "tela comum protegida" perante destinoPermitido. */
 export async function exigirUsuario(): Promise<UsuarioSessao> {
   return exigirAcesso('/inicio')
 }
 
+/** '/admin' representa a classe "área restrita a administrador" perante destinoPermitido. */
 export async function exigirAdmin(): Promise<UsuarioSessao> {
   return exigirAcesso('/admin')
 }
