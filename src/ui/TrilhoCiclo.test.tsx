@@ -36,6 +36,20 @@ describe('TrilhoCiclo', () => {
     expect(screen.getByTestId('marcador-hoje')).toHaveAttribute('cx', '50')
   })
 
+  it('senta o marcador na ponta final quando o progresso é 1', () => {
+    render(
+      <TrilhoCiclo
+        ultimaEm={ultima}
+        proximaEm={proxima}
+        diasRestantes={-3}
+        progresso={1}
+        atrasada
+      />,
+    )
+
+    expect(screen.getByTestId('marcador-hoje')).toHaveAttribute('cx', '98')
+  })
+
   it('marca o atraso para leitores de tela e no estilo', () => {
     render(
       <TrilhoCiclo

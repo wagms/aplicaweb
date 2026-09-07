@@ -23,7 +23,7 @@ export function TrilhoCiclo({
     )
   }
 
-  const posicao = Math.round(progresso * 100)
+  const posicao = 2 + progresso * 96
 
   return (
     <section className="trilho" data-atrasada={atrasada} data-testid="trilho">
