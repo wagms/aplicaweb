@@ -252,3 +252,71 @@ textarea {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ==========================================================================
+   Trilho do ciclo — última dose até a próxima, marcador de hoje na posição
+   real. Estado de atraso é expresso por estrutura e ênfase, nunca por matiz:
+   o âmbar (--alerta) é exclusivo de "local ainda não descansou o mínimo" e
+   não pode ser gasto aqui.
+   ========================================================================== */
+
+.trilho {
+  margin: 0 auto 2rem;
+  max-width: 32rem;
+  text-align: center;
+}
+
+.trilho__desenho {
+  width: 100%;
+  height: 2.5rem;
+  overflow: visible;
+}
+
+.trilho__linha {
+  stroke: var(--linha);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.trilho__percorrido {
+  stroke: var(--acento);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.trilho__ponta {
+  fill: var(--acento);
+}
+
+.trilho__ponta--fim {
+  fill: var(--fundo);
+  stroke: var(--acento);
+  stroke-width: 1.5;
+}
+
+.trilho__hoje {
+  fill: var(--fundo);
+  stroke: var(--texto);
+  stroke-width: 2;
+}
+
+.trilho__pontas {
+  display: flex;
+  justify-content: space-between;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+.trilho__contagem {
+  font-family: var(--fonte-titulo);
+  font-size: 1.6rem;
+  margin: 0.35rem auto 0;
+}
+
+.trilho[data-atrasada='true'] .trilho__contagem {
+  font-weight: 600;
+}
+
+.trilho--vazio {
+  color: var(--texto-suave);
+}

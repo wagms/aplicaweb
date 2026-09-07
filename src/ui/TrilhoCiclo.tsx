@@ -1,0 +1,46 @@
+import { formatarContagem, formatarData } from './formato'
+
+type Props = {
+  ultimaEm: Date | null
+  proximaEm: Date | null
+  diasRestantes: number | null
+  progresso: number
+  atrasada: boolean
+}
+
+export function TrilhoCiclo({
+  ultimaEm,
+  proximaEm,
+  diasRestantes,
+  progresso,
+  atrasada,
+}: Props) {
+  if (!ultimaEm || !proximaEm || diasRestantes === null) {
+    return (
+      <section className="trilho trilho--vazio">
+        <p>Registre sua primeira aplicação para o ciclo começar.</p>
+      </section>
+    )
+  }
+
+  const posicao = Math.round(progresso * 100)
+
+  return (
+    <section className="trilho" data-atrasada={atrasada} data-testid="trilho">
+      <svg viewBox="0 0 100 12" className="trilho__desenho" aria-hidden="true">
+        <line x1="2" y1="6" x2="98" y2="6" className="trilho__linha" />
+        <line x1="2" y1="6" x2={posicao} y2="6" className="trilho__percorrido" />
+        <circle cx="2" cy="6" r="3" className="trilho__ponta" />
+        <circle cx="98" cy="6" r="3" className="trilho__ponta trilho__ponta--fim" />
+        <circle cx={posicao} cy="6" r="4" className="trilho__hoje" data-testid="marcador-hoje" />
+      </svg>
+
+      <div className="trilho__pontas">
+        <span>{formatarData(ultimaEm)}</span>
+        <span>{formatarData(proximaEm)}</span>
+      </div>
+
+      <p className="trilho__contagem">{formatarContagem(diasRestantes)}</p>
+    </section>
+  )
+}
