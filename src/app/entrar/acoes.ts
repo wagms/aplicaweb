@@ -7,11 +7,20 @@ import { verificarSenha } from '@/auth/senha'
 import { criarSessao } from '@/auth/sessao'
 
 const esquema = z.object({
-  email: z.string().trim().toLowerCase().email('Digite um e-mail válido.'),
-  senha: z.string().min(1, 'Digite sua senha.'),
+  email: z.preprocess(
+    (valor) => (typeof valor === 'string' ? valor.trim().toLowerCase() : valor),
+    z.email('Digite um e-mail válido.'),
+  ),
+  senha: z.string('Digite sua senha.').min(1, 'Digite sua senha.'),
 })
 
 export type EstadoLogin = { erro?: string }
+
+// Hash Argon2id fixo de uma senha aleatória, usado como alvo quando o e-mail não existe.
+// Sem ele, verificarSenha faria curto-circuito em usuário===null e o tempo de resposta
+// entregaria por cronômetro o mesmo fato que a mensagem de erro única existe para esconder.
+const HASH_ISCA =
+  '$argon2id$v=19$m=19456,t=2,p=1$n5KSKa2UV7lPR6HZXcjBhQ$w8KOQa8zXhSEAtVHbuOlYDohSvo5aVnYTQbTCF+BlRo'
 
 export async function entrar(
   _anterior: EstadoLogin,
@@ -30,8 +39,11 @@ export async function entrar(
     where: { email: analise.data.email },
   })
 
-  const senhaConfere =
-    usuario !== null && (await verificarSenha(usuario.senhaHash, analise.data.senha))
+  // A verificação roda sempre, mesmo com e-mail inexistente, contra um hash-isca constante:
+  // isso mantém o tempo de resposta igual nos dois casos e evita que a duração da requisição
+  // vaze o mesmo fato que a mensagem de erro única esconde.
+  const alvo = usuario?.senhaHash ?? HASH_ISCA
+  const senhaConfere = (await verificarSenha(alvo, analise.data.senha)) && usuario !== null
 
   // Mesma mensagem para e-mail inexistente e senha errada: não revela quem tem conta.
   if (!usuario || !senhaConfere) {

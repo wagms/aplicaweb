@@ -14,6 +14,19 @@ export type UsuarioSessao = {
   precisaTrocarSenha: boolean
 }
 
+type SessaoParaValidar = {
+  expiraEm: Date
+  usuario: { ativo: boolean }
+} | null
+
+/** Uma sessão só vale se existir, não estiver expirada e o usuário ainda estiver ativo. */
+export function sessaoValida(sessao: SessaoParaValidar, agora: Date): boolean {
+  if (!sessao) return false
+  if (sessao.expiraEm < agora) return false
+  if (!sessao.usuario.ativo) return false
+  return true
+}
+
 export async function criarSessao(usuarioId: string): Promise<void> {
   const token = randomBytes(32).toString('hex')
   const expiraEm = new Date(Date.now() + DURACAO_DIAS * 24 * 60 * 60 * 1000)
@@ -41,7 +54,7 @@ export async function lerSessao(): Promise<UsuarioSessao | null> {
     include: { usuario: true },
   })
 
-  if (!sessao || sessao.expiraEm < new Date() || !sessao.usuario.ativo) return null
+  if (!sessao || !sessaoValida(sessao, new Date())) return null
 
   const { id, nome, email, papel, precisaTrocarSenha } = sessao.usuario
   return { id, nome, email, papel, precisaTrocarSenha }

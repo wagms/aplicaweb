@@ -14,7 +14,7 @@ const LOCAIS_PADRAO: { nome: string; zona: Zona; ordem: number }[] = [
 ]
 
 async function main() {
-  const email = process.env.ADMIN_EMAIL
+  const email = process.env.ADMIN_EMAIL?.trim().toLowerCase()
   const senha = process.env.ADMIN_SENHA
 
   if (!email || !senha) {
