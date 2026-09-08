@@ -41,3 +41,22 @@ export async function atualizarLocal(
     data: dados,
   })
 }
+
+/**
+ * Apaga um local, mas só quando ele nunca foi usado.
+ *
+ * `Aplicacao.local` é `onDelete: Restrict` de propósito: um local com
+ * aplicações carrega histórico de saúde, e apagá-lo levaria o histórico junto.
+ * Quando isso acontece, a resposta diz quantas aplicações existem para a tela
+ * poder oferecer desativar em vez de apagar.
+ */
+export async function apagarLocal(
+  usuarioId: string,
+  id: string,
+): Promise<{ apagado: boolean; aplicacoes: number }> {
+  const aplicacoes = await prisma.aplicacao.count({ where: { localId: id, usuarioId } })
+  if (aplicacoes > 0) return { apagado: false, aplicacoes }
+
+  const { count } = await prisma.local.deleteMany({ where: { id, usuarioId } })
+  return { apagado: count > 0, aplicacoes: 0 }
+}

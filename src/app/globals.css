@@ -1102,3 +1102,95 @@ legend {
 .trilho__hoje[data-reiniciando='true'] {
   animation: recuar 900ms cubic-bezier(0.4, 0, 0.2, 1) both;
 }
+
+/* Apagar local: destrutivo, então fica atrás de um passo a mais. */
+.apagar-local {
+  margin-top: var(--e3);
+  border-top: 1px solid var(--linha);
+  padding-top: var(--e3);
+}
+
+.apagar-local summary {
+  color: var(--texto-suave);
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+.apagar-local form {
+  display: grid;
+  gap: var(--e3);
+  margin-top: var(--e3);
+}
+
+/* ==========================================================================
+   Meta de peso — onde o peso está entre o ponto de partida e a meta
+   ========================================================================== */
+
+.meta {
+  background: var(--superficie);
+  border-radius: var(--raio-cartao);
+  padding: var(--e4);
+  margin-top: var(--e4);
+  display: grid;
+  gap: var(--e3);
+}
+
+.meta--vazia {
+  gap: 0;
+}
+
+.meta__valores {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--e3);
+}
+
+.meta__valores .rotulo {
+  display: block;
+  color: var(--texto-suave);
+  font-size: 0.8125rem;
+  margin-bottom: 2px;
+}
+
+.meta__atual {
+  text-align: center;
+}
+
+.meta__atual strong {
+  font-family: var(--fonte-titulo);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.meta__ponta {
+  color: var(--texto-suave);
+  font-variant-numeric: tabular-nums;
+}
+
+.meta__valores > div:last-child {
+  text-align: right;
+}
+
+/* A barra é a figura: trilho fino, preenchimento no acento, sem gradiente. */
+.meta__barra {
+  height: 0.6rem;
+  border-radius: var(--raio-pilula);
+  background: var(--fundo);
+  overflow: hidden;
+}
+
+.meta__preenchido {
+  display: block;
+  height: 100%;
+  width: calc(var(--progresso) * 1%);
+  background: var(--acento);
+  border-radius: inherit;
+}
+
+.meta__legenda {
+  color: var(--texto-suave);
+  font-size: 0.9375rem;
+}

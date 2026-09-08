@@ -1,6 +1,7 @@
 import type { LocalComEstado } from '@/dados/locais'
 import type { Zona } from '@/dominio/tipos'
 import { adicionarLocal, salvarLocal } from './acoes'
+import { ApagarLocal } from './ApagarLocal'
 
 const ROTULO_ZONA: Record<Zona, string> = {
   BRACO_ESQ: 'Braço esquerdo',
@@ -45,14 +46,19 @@ export function Locais({ locais }: { locais: LocalComEstado[] }) {
                 required
               />
               <CampoZona valor={local.zona} />
-              <label className="ativo">
-                <input type="checkbox" name="ativo" defaultChecked={local.ativo} />
-                Em uso
-              </label>
-              <button type="submit" className="botao-discreto">
-                Salvar
-              </button>
+              <div className="locais-ajustes__acoes">
+                <label className="ativo">
+                  <input type="checkbox" name="ativo" defaultChecked={local.ativo} />
+                  Em uso
+                </label>
+                <button type="submit" className="botao-discreto">
+                  Salvar
+                </button>
+              </div>
             </form>
+
+            {/* Fora do form acima: HTML não permite formulário dentro de formulário. */}
+            <ApagarLocal id={local.id} nome={local.nome} />
           </li>
         ))}
       </ul>

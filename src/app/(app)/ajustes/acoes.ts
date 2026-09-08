@@ -4,8 +4,9 @@ import { revalidatePath } from 'next/cache'
 import { z } from 'zod'
 import { exigirUsuario } from '@/auth/guarda'
 import { salvarConfiguracao } from '@/dados/configuracao'
-import { atualizarLocal, criarLocal } from '@/dados/locais'
+import { apagarLocal, atualizarLocal, criarLocal } from '@/dados/locais'
 import type { EstadoPreferencias } from './Preferencias'
+import type { EstadoLocal } from './estado'
 
 const ZONAS = [
   'BRACO_ESQ',
@@ -89,4 +90,29 @@ export async function salvarLocal(dados: FormData): Promise<void> {
 
   revalidatePath('/ajustes')
   revalidatePath('/inicio')
+}
+
+export async function removerLocal(
+  _anterior: EstadoLocal,
+  dados: FormData,
+): Promise<EstadoLocal> {
+  const usuario = await exigirUsuario()
+  const id = z.string().min(1).safeParse(dados.get('id'))
+  if (!id.success) return { erro: 'Não foi possível identificar o local.' }
+
+  // O dono vem da sessão. Um usuarioId vindo do formulário é ignorado.
+  const resultado = await apagarLocal(usuario.id, id.data)
+
+  if (!resultado.apagado) {
+    return {
+      erro: `Este local já tem ${resultado.aplicacoes} ${
+        resultado.aplicacoes === 1 ? 'aplicação registrada' : 'aplicações registradas'
+      }. Apagá-lo levaria esse histórico junto — desmarque "Em uso" para tirá-lo do rodízio.`,
+    }
+  }
+
+  revalidatePath('/ajustes')
+  revalidatePath('/inicio')
+  revalidatePath('/progresso')
+  return {}
 }

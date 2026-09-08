@@ -2,9 +2,11 @@ import Link from 'next/link'
 import { exigirUsuario } from '@/auth/guarda'
 import { lerConfiguracao } from '@/dados/configuracao'
 import { listarLocais } from '@/dados/locais'
-import { listarAplicacoesDetalhadas } from '@/dados/aplicacoes'
+import { listarAplicacoesDetalhadas, listarPesagens } from '@/dados/aplicacoes'
 import { estadoCiclo } from '@/dominio/ciclo'
+import { resumoPeso } from '@/dominio/peso'
 import { estadoLocais, proximoLocal } from '@/dominio/rodizio'
+import { BarraMeta } from '@/ui/BarraMeta'
 import { ReguaSemana } from '@/ui/ReguaSemana'
 import { TrilhoCiclo } from '@/ui/TrilhoCiclo'
 import { formatarData, formatarDose } from '@/ui/formato'
@@ -18,11 +20,14 @@ export default async function Inicio({
   const { salvo } = await searchParams
   // Chegou de um salvamento: é o único momento do app em que algo se move.
   const recemSalvo = typeof salvo === 'string' ? salvo : undefined
-  const [config, locais, aplicacoes] = await Promise.all([
+  const [config, locais, aplicacoes, pesagens] = await Promise.all([
     lerConfiguracao(usuario.id),
     listarLocais(usuario.id),
     listarAplicacoesDetalhadas(usuario.id),
+    listarPesagens(usuario.id),
   ])
+
+  const resumo = resumoPeso(pesagens, config.pesoInicialKg, config.pesoMetaKg)
 
   const agora = new Date()
   const ciclo = estadoCiclo(aplicacoes, config.frequenciaDias, agora)
@@ -79,6 +84,13 @@ export default async function Inicio({
       <Link href="/registrar" className="botao-principal">
         Registrar aplicação
       </Link>
+
+      <h2 className="secao">Peso</h2>
+      <BarraMeta
+        resumo={resumo}
+        pesoInicialKg={config.pesoInicialKg}
+        pesoMetaKg={config.pesoMetaKg}
+      />
 
       {ultima && (
         <p className="ultima">
