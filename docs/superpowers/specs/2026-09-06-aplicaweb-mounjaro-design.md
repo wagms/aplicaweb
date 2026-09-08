@@ -41,7 +41,7 @@ Postgres via Prisma.
 
 **Local** — `id`, `usuarioId`, `nome`, `zona`, `ativo`, `ordem`
 
-`zona` é uma das seis regiões desenhadas no mapa do corpo: `BRACO_ESQ`, `BRACO_DIR`, `ABDOMEN_ESQ`, `ABDOMEN_DIR`, `COXA_ESQ`, `COXA_DIR`. É o que liga o local cadastrado à sua posição no desenho. O `nome` continua livre ("coxa direita, mais acima"), a `zona` só diz onde acende no mapa. Duas zonas iguais são permitidas — o mapa mostra a de menor descanso.
+`zona` é uma das seis regiões do corpo: `BRACO_ESQ`, `BRACO_DIR`, `ABDOMEN_ESQ`, `ABDOMEN_DIR`, `COXA_ESQ`, `COXA_DIR`. Ela agrupa os locais por região; o `nome` continua livre ("coxa direita, mais acima"). Duas zonas iguais são permitidas.
 
 **Aplicacao** — `id`, `usuarioId`, `localId`, `aplicadaEm` (timestamp), `doseMg`, `observacao`
 
@@ -95,7 +95,7 @@ Nos três casos, valor positivo significa peso perdido e negativo significa peso
 ## 5. Telas
 
 ### Início
-Trilho do ciclo (última dose → hoje → próxima dose) com os dias restantes. Mapa do corpo com os cinco locais preenchidos conforme o descanso. Próximo local sugerido com o tempo parado. Botão **Registrar aplicação**. Última dose em uma linha, com atalho para editar.
+Régua dos sete dias até a próxima dose. Trilho do ciclo (última dose → hoje → próxima dose) com os dias restantes. Próximo local sugerido com o tempo parado. Botão **Registrar aplicação**. Última dose em uma linha, com atalho para editar.
 
 ### Registrar aplicação
 Data e hora preenchidas com o momento atual, editáveis. Dose em botões (2,5 / 5 / 7,5 / 10 / 12,5 / 15 mg) mais campo livre, pré-marcada na dose anterior. Local com o sugerido pré-selecionado e o descanso de cada opção visível; local não elegível mostra aviso em âmbar e permite salvar. Peso do dia e observação, opcionais.
@@ -103,12 +103,12 @@ Data e hora preenchidas com o momento atual, editáveis. Dose em botões (2,5 / 
 ### Histórico
 Aplicações em ordem inversa, editáveis e removíveis. Alterações recalculam próxima dose e rodízio.
 
-Botão **Lançar histórico** para preencher aplicações passadas em sequência: o formulário permanece aberto após salvar e já propõe a data anterior (a última lançada menos a frequência), com dose e local mantidos da entrada anterior. Cada lançamento vira confirmar ou corrigir três campos. Um contador mostra quantas foram lançadas na sessão, e o mapa de rodízio ao lado se atualiza conforme o passado é preenchido.
+Botão **Lançar histórico** para preencher aplicações passadas em sequência: o formulário permanece aberto após salvar e já propõe a data anterior (a última lançada menos a frequência), com dose e local mantidos da entrada anterior. Cada lançamento vira confirmar ou corrigir três campos. Um contador mostra quantas foram lançadas na sessão, e a lista de rodízio ao lado se atualiza conforme o passado é preenchido.
 
 Aplicações retroativas são aplicações comuns — alimentam o rodízio, o trilho do ciclo e o gráfico de peso sem tratamento especial. Lançar uma dose mais antiga que a última registrada não altera a próxima dose, que continua saindo da aplicação mais recente.
 
 ### Progresso
-Gráfico de peso ao longo do tempo com a linha da meta. Perda na semana, perda total, percentual da meta. Mapa de rodízio com o descanso de cada local.
+Gráfico de peso ao longo do tempo com a linha da meta. Perda na semana, perda total, percentual da meta. Lista de rodízio com o descanso de cada local.
 
 ### Ajustes
 Frequência, peso inicial, meta, cadastro e edição de locais, tema, troca de senha.
@@ -136,17 +136,17 @@ Claro: fundo `#E8E2DA` (massa quente), superfície `#F3EFE9`, texto `#232021`, t
 
 O acento é o mesmo azul nos dois, mudando de valor para viver sobre o seu chão: profundo no claro, elevado no escuro. Azul, e não verde, é uma escolha deliberada — verde é o lugar-comum de aplicativo de saúde, e o app anterior era verde-petróleo.
 
-Duas cores carregam significado e não podem ser usadas para mais nada: âmbar (`#98510F` claro, `#E39A4E` escuro) é exclusivo de "local ainda não descansou o mínimo", e o tom de pele (`#E4CFC2` claro, `#D9B49C` escuro) é exclusivo do mapa do corpo. As cores mudam de valor entre os temas, nunca de significado.
+O âmbar carrega significado e não pode ser usado para mais nada: âmbar (`#98510F` claro, `#E39A4E` escuro) é exclusivo de "local ainda não descansou o mínimo". As cores mudam de valor entre os temas, nunca de significado.
 
 **Tipografia.** Fraunces em números e títulos; Public Sans em texto e formulários. Fraunces é uma serifada com eixo óptico variável: nos tamanhos grandes ela ganha contraste e personalidade, e é ela que faz a contagem de dias ser a coisa memorável da tela. Public Sans carrega o resto sem chamar atenção. Sem rótulos em caixa alta espaçada.
 
-**Layout.** O herói é a **régua da semana**: sete dias no topo da tela inicial, com o dia de hoje e os dias de dose marcados por peso e cor da borda superior, não por preenchimento. Abaixo dela vem a contagem em Fraunces grande, e só então os cartões. O elemento assinatura continua sendo o mapa do corpo, agora desenhado como silhueta anatômica de verdade e não como retângulos arredondados; o tamanho de cada ponto mostra quanto o local já descansou, então a informação vive na forma além da cor. Conteúdo alinhado à esquerda em coluna única; régua e mapa centrados por serem figuras. Nada de cartão para tudo: o cartão é para agrupar dado que se lê junto, e o que separa seção de seção é espaço e linha.
+**Layout.** O herói é a **régua da semana**: sete dias no topo da tela inicial, com o dia de hoje e os dias de dose marcados por peso e cor da borda superior, não por preenchimento. Abaixo dela vem a contagem em Fraunces grande, e só então os cartões. O mapa do corpo foi REMOVIDO em 08/09/2026, a pedido do Wagner: o desenho não acrescentava nada que a lista de locais com o descanso de cada um já não dissesse, e custava a manutenção de uma silhueta. Onde ele estava, a lista basta. Conteúdo alinhado à esquerda em coluna única; a régua é centrada por ser figura. Nada de cartão para tudo: o cartão é para agrupar dado que se lê junto, e o que separa seção de seção é espaço e linha.
 
 **Controles.** Nenhum controle nativo aparente. As doses são um seletor segmentado, não radio buttons. "Em uso" é um interruptor desenhado, não o checkbox azul do sistema. `select` e `input[type=datetime-local]` recebem tratamento próprio, incluindo `:-webkit-autofill`, que sem estilo pinta o campo de branco-azulado dentro do tema escuro.
 
-**Tela grande.** Não é a coluna do celular esticada. A partir de 60rem, Início e Progresso usam duas colunas — a régua e a contagem à esquerda, mapa e rodízio à direita — e a navegação vira uma barra lateral com a marca no topo. Abaixo disso, coluna única com a navegação fixa no rodapé, que é a forma certa no celular.
+**Tela grande.** Não é a coluna do celular esticada. A partir de 60rem, Início e Progresso usam duas colunas — a régua e a contagem à esquerda, sugestão e rodízio à direita — e a navegação vira uma barra lateral com a marca no topo. Abaixo disso, coluna única com a navegação fixa no rodapé, que é a forma certa no celular.
 
-**Movimento.** Um único momento no app inteiro: ao salvar uma aplicação, o local escolhido esvazia no mapa e o trilho reinicia. Sem animação de entrada em cartões nem transição em cada hover.
+**Movimento.** Um único momento no app inteiro: ao salvar uma aplicação, o trilho do ciclo reinicia — a linha da semana que acabou drena de volta à origem e o marcador recua até hoje. (A outra metade deste momento, o local esvaziando no mapa, saiu junto com o mapa.) Sem animação de entrada em cartões nem transição em cada hover.
 
 **Piso de qualidade.** Responsivo do celular ao monitor, foco de teclado visível, `prefers-reduced-motion` respeitado, contraste AA nos dois temas. Sair e alternar claro/escuro precisam ser alcançáveis de qualquer tela, não enterrados no fim dos Ajustes.
 
@@ -160,7 +160,7 @@ src/
   dados/       consultas Prisma
   auth/        senha (Argon2), sessão em cookie httpOnly, verificação de papel
   app/         rotas e telas
-  ui/          trilho, mapa corporal, gráfico, componentes de formulário
+  ui/          régua da semana, trilho, gráfico, componentes de formulário
 ```
 
 ### Segurança

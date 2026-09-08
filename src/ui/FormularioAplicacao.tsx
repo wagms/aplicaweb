@@ -2,7 +2,6 @@
 
 import { useActionState, useState } from 'react'
 import type { EstadoLocal } from '@/dominio/rodizio'
-import { MapaCorpo } from './MapaCorpo'
 import { formatarNumero } from './formato'
 
 export const DOSES_PADRAO = [2.5, 5, 7.5, 10, 12.5, 15]
@@ -86,12 +85,6 @@ export function FormularioAplicacao({
 
       <fieldset className="locais">
         <legend>Local</legend>
-        <MapaCorpo
-          estados={estados}
-          descansoMinimoDias={descansoMinimoDias}
-          selecionadoId={localId}
-          onSelecionar={setLocalId}
-        />
         <input type="hidden" name="localId" value={localId} />
 
         <ul className="locais__lista">

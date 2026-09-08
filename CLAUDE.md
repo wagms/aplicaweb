@@ -68,7 +68,14 @@ Valem para todo código novo, em qualquer tarefa:
 
 ### Visual
 
-Um único momento animado no app inteiro: ao salvar uma aplicação, o local escolhido esvazia no mapa e o trilho reinicia. Ele só roda na volta de `/registrar`, disparado pelo `?salvo=<localId>` na URL. Fora disso, sem animação de entrada em cartões e sem transição em hover. Âmbar (`#A2571A` claro / `#E39A4E` escuro) é exclusivo de "local ainda não descansou o mínimo" — nenhum outro uso. Tipografia: Bricolage Grotesque em números e títulos, Archivo em texto. Nunca caixa alta espaçada como rótulo.
+Direção **"Semana"** (spec, seção 6): a dose é semanal, então a régua de sete dias é a espinha da tela inicial. Chão quente, sinal frio; o tema escuro é o principal.
+
+- **Um único momento animado** no app inteiro: ao salvar uma aplicação, o trilho do ciclo reinicia. Só roda na volta de `/registrar`, disparado pelo `?salvo=1` na URL. Fora disso, sem animação de entrada em cartões e sem transição em hover.
+- **O mapa do corpo foi removido** em 08/09/2026, a pedido do Wagner. Não recriar: a lista de locais com o descanso de cada um já diz o que ele dizia.
+- **Âmbar** (`#98510F` claro / `#E39A4E` escuro) é exclusivo de "local ainda não descansou o mínimo" — nenhum outro uso. Ele foi recalibrado junto com a paleta; sobre o fundo claro novo o valor antigo caía abaixo do AA.
+- **Tipografia:** Fraunces em números e títulos, Public Sans em texto. Nunca caixa alta espaçada como rótulo.
+- **Uma largura de coluna só** (`--largura-coluna`): cartão, formulário e parágrafo param na mesma borda.
+- **Nenhum controle nativo aparente:** doses são um seletor segmentado, "Em uso" é um interruptor, `select` tem seta própria, `:-webkit-autofill` é estilizado.
 
 ## Comandos
 
@@ -88,7 +95,7 @@ src/
   dados/     consultas Prisma, sempre por usuarioId
   auth/      senha Argon2, sessão em cookie, guardas de papel
   app/       rotas e telas
-  ui/        trilho do ciclo, mapa do corpo, gráfico, formatação
+  ui/        régua da semana, trilho do ciclo, gráfico, formatação
 prisma/      schema.prisma, seed.ts
 public/      manifest.json, sw.js, ícones do PWA
 ```

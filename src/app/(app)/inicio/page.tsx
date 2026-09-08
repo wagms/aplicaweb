@@ -7,7 +7,6 @@ import { estadoCiclo } from '@/dominio/ciclo'
 import { estadoLocais, proximoLocal } from '@/dominio/rodizio'
 import { ReguaSemana } from '@/ui/ReguaSemana'
 import { TrilhoCiclo } from '@/ui/TrilhoCiclo'
-import { MapaCorpo } from '@/ui/MapaCorpo'
 import { formatarData, formatarDose } from '@/ui/formato'
 
 export default async function Inicio({
@@ -62,12 +61,6 @@ export default async function Inicio({
         </p>
       ) : (
         <>
-          <MapaCorpo
-            estados={estados}
-            descansoMinimoDias={config.descansoMinimoDias}
-            esvaziandoId={recemSalvo}
-          />
-
           {sugestao && detalheSugerido && (
             <div className="sugestao" data-alerta={sugestao.emAlerta}>
               <span className="rotulo">Próximo local</span>

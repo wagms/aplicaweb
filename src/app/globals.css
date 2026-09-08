@@ -21,7 +21,6 @@
 
   /* Cores com significado, nunca decorativas */
   --alerta: #98510f; /* exclusivo: local ainda não descansou o mínimo */
-  --pele: #e4cfc2; /* exclusivo: mapa do corpo */
 
   /* Tipografia */
   --fonte-titulo: var(--fonte-fraunces), Georgia, serif;
@@ -57,7 +56,6 @@
     --acento-contraste: #141210;
     --acento-tenue: #2b3440;
     --alerta: #e39a4e;
-    --pele: #d9b49c;
     --sombra-cartao: none;
   }
 }
@@ -72,7 +70,6 @@
   --acento-contraste: #141210;
   --acento-tenue: #2b3440;
   --alerta: #e39a4e;
-  --pele: #d9b49c;
   --sombra-cartao: none;
 }
 
@@ -647,57 +644,10 @@ legend {
 }
 
 /* ==========================================================================
-   Mapa do corpo
-   ========================================================================== */
-
-.mapa {
-  display: flex;
-  justify-content: center;
-  margin: var(--e4) 0;
-}
-
-.mapa__desenho {
-  width: 100%;
-  max-width: 15rem;
-  height: auto;
-}
-
-.mapa__silhueta {
-  fill: var(--superficie);
-}
-
-.mapa__anel {
-  fill: none;
-  stroke: var(--linha);
-  stroke-width: 1.5;
-}
-
-.mapa__nivel {
-  fill: var(--pele);
-}
-
-.mapa__zona[data-elegivel='true'] .mapa__nivel {
-  fill: var(--acento);
-}
-
-.mapa__zona[data-elegivel='false'] .mapa__anel {
-  stroke: var(--alerta);
-}
-
-.mapa__zona[role='button'] {
-  cursor: pointer;
-}
-
-.mapa__zona[data-selecionado='true'] .mapa__anel {
-  stroke: var(--texto);
-  stroke-width: 2.5;
-}
-
-/* ==========================================================================
    Listas de local — no formulário e no progresso
    ========================================================================== */
 
-/* `.locais` é o fieldset inteiro — mapa, legenda e lista. Só a lista é grade. */
+/* `.locais` é o fieldset inteiro — legenda e lista. Só a lista é grade. */
 .rodizio,
 .locais__lista {
   list-style: none;
@@ -1025,7 +975,7 @@ legend {
   font-size: 0.9375rem;
 }
 
-.lancar__mapa {
+.lancar__rodizio {
   margin-top: var(--e5);
 }
 
@@ -1107,7 +1057,7 @@ legend {
 
 /* ==========================================================================
    O momento animado — o único do app inteiro, exigido pelo spec: ao salvar
-   uma aplicação, o local escolhido esvazia no mapa e o trilho reinicia. Só
+   uma aplicação, o trilho do ciclo reinicia. Só
    roda na volta de /registrar, disparado pelo ?salvo=<id> na URL.
    ========================================================================== */
 
@@ -1118,22 +1068,6 @@ legend {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
-}
-
-@keyframes esvaziar {
-  from {
-    transform: scale(1);
-  }
-  to {
-    transform: scale(var(--nivel-final));
-  }
-}
-
-.mapa__esvaziando {
-  fill: var(--acento);
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: esvaziar 900ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
 @keyframes drenar {

@@ -6,7 +6,6 @@ import { listarLocais } from '@/dados/locais'
 import { listarAplicacoes, listarAplicacoesDetalhadas } from '@/dados/aplicacoes'
 import { estadoLocais } from '@/dominio/rodizio'
 import { paraTextoLocal, somarDias } from '@/dominio/datas'
-import { MapaCorpo } from '@/ui/MapaCorpo'
 import { FormularioAplicacao } from '@/ui/FormularioAplicacao'
 import { salvarLancamento } from './acoes'
 
@@ -89,9 +88,20 @@ export default async function LancarHistorico({
           camposOcultos={{ lancadas: String(contador) }}
         />
 
-        <aside className="lancar__mapa">
+        <aside className="lancar__rodizio">
           <h2>Rodízio até aqui</h2>
-          <MapaCorpo estados={estadosAcumulados} descansoMinimoDias={config.descansoMinimoDias} />
+          <ul className="rodizio">
+            {estadosAcumulados.map((estado) => (
+              <li key={estado.local.id} data-elegivel={estado.elegivel}>
+                <span>{estado.local.nome}</span>
+                <span>
+                  {estado.diasDescanso === null
+                    ? 'nunca usado'
+                    : `${estado.diasDescanso} dias de descanso`}
+                </span>
+              </li>
+            ))}
+          </ul>
         </aside>
       </div>
     </>
