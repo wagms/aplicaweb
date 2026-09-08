@@ -408,3 +408,51 @@ textarea {
   max-width: 32rem;
   margin: 1rem auto 0;
 }
+
+.formulario--aplicacao {
+  max-width: 32rem;
+}
+
+.doses,
+.locais {
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  padding: 0.75rem 1rem 1rem;
+}
+
+.doses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.doses label,
+.locais__lista label {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.locais__lista {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.locais__descanso {
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+  margin-left: auto;
+}
+
+.locais__descanso[data-elegivel='false'] {
+  color: var(--alerta);
+}
+
+.aviso {
+  color: var(--alerta);
+  border-left: 3px solid var(--alerta);
+  padding-left: 0.75rem;
+}

@@ -1,5 +1,5 @@
-import { addDays, differenceInCalendarDays } from 'date-fns'
-import { toZonedTime } from 'date-fns-tz'
+import { addDays, differenceInCalendarDays, format } from 'date-fns'
+import { fromZonedTime, toZonedTime } from 'date-fns-tz'
 
 export const FUSO = 'America/Sao_Paulo'
 
@@ -10,4 +10,14 @@ export function diasEntre(inicio: Date, fim: Date): number {
 
 export function somarDias(data: Date, dias: number): Date {
   return addDays(data, dias)
+}
+
+/** Texto de um campo datetime-local, lido como horário de Brasília. */
+export function deTextoLocal(texto: string): Date {
+  return fromZonedTime(texto, FUSO)
+}
+
+/** Instante convertido no texto que um campo datetime-local espera. */
+export function paraTextoLocal(data: Date): string {
+  return format(toZonedTime(data, FUSO), "yyyy-MM-dd'T'HH:mm")
 }
