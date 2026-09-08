@@ -17,24 +17,31 @@ export default async function Ajustes() {
     <>
       <h1>Ajustes</h1>
 
-      <Preferencias config={config} />
-      <Locais locais={locais} />
+      {/* Conta e aparência vêm primeiro: no celular esta é a única porta para
+          sair e para trocar o tema, e no fim da tela ninguém as encontrava. */}
+      <section className="conta">
+        <div className="conta__identidade">
+          <strong>{usuario.nome}</strong>
+          <span className="conta__meta">{usuario.email}</span>
+        </div>
+        <div className="conta__acoes">
+          <Link href="/trocar-senha" className="botao-discreto">
+            Trocar minha senha
+          </Link>
+          <form action="/sair" method="post">
+            <button type="submit" className="botao-discreto">
+              Sair
+            </button>
+          </form>
+        </div>
+      </section>
 
-      <h2 className="secao">Aparência</h2>
       <SeletorTema />
 
-      <h2 className="secao">Conta</h2>
-      <p>
-        {usuario.nome} · {usuario.email}
-      </p>
-      <p>
-        <Link href="/trocar-senha">Trocar minha senha</Link>
-      </p>
-      <form action="/sair" method="post">
-        <button type="submit" className="botao-discreto">
-          Sair
-        </button>
-      </form>
+      <h2 className="secao">Aplicação</h2>
+      <Preferencias config={config} />
+
+      <Locais locais={locais} />
     </>
   )
 }

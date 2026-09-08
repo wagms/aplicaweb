@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useId, useState } from 'react'
 
 export const CHAVE_TEMA = 'aplicaweb:tema'
 
@@ -20,8 +20,11 @@ function aplicar(tema: Tema) {
   }
 }
 
-export function SeletorTema() {
+export function SeletorTema({ compacto = false }: { compacto?: boolean } = {}) {
   const [tema, setTema] = useState<Tema>('sistema')
+  // Nome único por instância: com duas na mesma página, um `name` compartilhado
+  // faria os dois seletores virarem UM grupo de rádio e se desmarcarem.
+  const grupo = useId()
 
   useEffect(() => {
     const salvo = localStorage.getItem(CHAVE_TEMA) as Tema | null
@@ -35,13 +38,13 @@ export function SeletorTema() {
   }
 
   return (
-    <fieldset className="seletor-tema">
-      <legend>Aparência</legend>
+    <fieldset className="seletor-tema" data-compacto={compacto} aria-label="Aparência">
+      {!compacto && <legend>Aparência</legend>}
       {OPCOES.map((opcao) => (
         <label key={opcao.valor}>
           <input
             type="radio"
-            name="tema"
+            name={grupo}
             value={opcao.valor}
             checked={tema === opcao.valor}
             onChange={() => escolher(opcao.valor)}

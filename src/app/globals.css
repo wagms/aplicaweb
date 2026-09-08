@@ -156,21 +156,35 @@ a {
 
 .casca {
   min-height: 100dvh;
-  display: grid;
-  grid-template-rows: 1fr auto;
 }
 
 .conteudo {
-  padding: var(--e5) var(--e4) var(--e7);
+  /* O espaco embaixo e a altura da barra fixa mais a area segura do aparelho:
+     sem ele o ultimo bloco da tela fica escondido atras da barra. */
+  padding: var(--e5) var(--e4) calc(5.5rem + env(safe-area-inset-bottom));
   max-width: var(--largura-coluna);
   margin: 0 auto;
   width: 100%;
 }
 
+/* Quando a tela usa duas colunas, a coluna unica nao serve — mas so a partir
+   de 60rem, e so nas telas que de fato tem duas. Navegador sem :has cai no
+   layout de coluna unica, que continua correto. */
+@media (min-width: 60rem) {
+  .conteudo:has(.duas-colunas) {
+    max-width: 62rem;
+  }
+}
+
+/* fixed, nao sticky: sticky so gruda se sobrar espaco no bloco que contem o
+   elemento, e a linha da barra tem exatamente a altura dela. Antes disto a
+   barra ficava no fim do documento e o conteudo passava por cima ao rolar. */
 .navegacao {
-  order: 2;
-  position: sticky;
+  position: fixed;
+  left: 0;
+  right: 0;
   bottom: 0;
+  z-index: 10;
   display: flex;
   justify-content: space-between;
   gap: var(--e1);
@@ -991,15 +1005,18 @@ legend {
 
 @media (min-width: 60rem) {
   .casca {
-    grid-template-rows: none;
+    display: grid;
     grid-template-columns: 15rem 1fr;
     min-height: 100dvh;
   }
 
+  /* No monitor a barra deixa de ser fixa no rodape e vira trilha lateral. */
   .navegacao {
-    order: 0;
     position: sticky;
     top: 0;
+    left: auto;
+    right: auto;
+    bottom: auto;
     align-self: start;
     height: 100dvh;
     flex-direction: column;
@@ -1008,6 +1025,10 @@ legend {
     padding: var(--e5) var(--e3);
     border-top: none;
     border-right: 1px solid var(--linha);
+  }
+
+  .conteudo {
+    padding-bottom: var(--e7);
   }
 
   .navegacao__marca {
@@ -1197,4 +1218,55 @@ legend {
 .meta__legenda {
   color: var(--texto-suave);
   font-size: 0.9375rem;
+}
+
+/* Conta no topo dos Ajustes: no celular esta é a única porta para sair. */
+.conta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--e3);
+  background: var(--superficie);
+  border-radius: var(--raio-cartao);
+  padding: var(--e4);
+  margin-top: var(--e4);
+}
+
+.conta__identidade strong {
+  display: block;
+  font-family: var(--fonte-titulo);
+  font-size: 1.15rem;
+}
+
+/* Seletor de tema compacto: vive no rodapé da trilha lateral, sem legenda. */
+.seletor-tema[data-compacto='true'] {
+  margin-top: 0;
+  gap: var(--e1);
+}
+
+.seletor-tema[data-compacto='true'] span {
+  padding: 0.4rem 0.2rem;
+  font-size: 0.8125rem;
+}
+
+/* Rodapé da trilha lateral: só existe no monitor. No celular a barra já tem
+   seis itens, e estes dois vivem no topo dos Ajustes. */
+.navegacao__rodape {
+  display: none;
+}
+
+@media (min-width: 60rem) {
+  .navegacao__rodape {
+    display: grid;
+    gap: var(--e2);
+    width: 100%;
+    margin-top: auto;
+    padding-top: var(--e4);
+    border-top: 1px solid var(--linha);
+  }
+
+  .navegacao__rodape button {
+    width: 100%;
+  }
 }

@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { SeletorTema } from './SeletorTema'
 
 /** Traços de 24×24, desenhados aqui para não trazer uma biblioteca de ícones. */
 const ICONE: Record<string, React.ReactNode> = {
@@ -68,6 +69,17 @@ export function Navegacao({ papel }: { papel: 'ADMIN' | 'USUARIO' }) {
           {item.rotulo}
         </Link>
       ))}
+
+      {/* Só na trilha lateral: no celular a barra já tem seis itens, e um
+          sétimo a espremeria. Lá estes dois vivem no topo dos Ajustes. */}
+      <div className="navegacao__rodape">
+        <SeletorTema compacto />
+        <form action="/sair" method="post">
+          <button type="submit" className="botao-discreto">
+            Sair
+          </button>
+        </form>
+      </div>
     </nav>
   )
 }

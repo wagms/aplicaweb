@@ -44,53 +44,60 @@ export default async function Inicio({
     <>
       <h1 className="inicio__saudacao">Olá, {usuario.nome.split(' ')[0]}</h1>
 
-      <ReguaSemana
-        hoje={agora}
-        proximaEm={ciclo.proxima}
-        ultimaEm={ciclo.ultima?.aplicadaEm ?? null}
-      />
+      {/* Duas colunas so a partir de 60rem: o ciclo a esquerda, o que fazer
+          agora e o peso a direita. No celular vira uma coluna, nesta ordem. */}
+      <div className="duas-colunas">
+        <div>
+          <ReguaSemana
+            hoje={agora}
+            proximaEm={ciclo.proxima}
+            ultimaEm={ciclo.ultima?.aplicadaEm ?? null}
+          />
 
-      <TrilhoCiclo
-        ultimaEm={ciclo.ultima?.aplicadaEm ?? null}
-        proximaEm={ciclo.proxima}
-        diasRestantes={ciclo.diasRestantes}
-        progresso={ciclo.progresso}
-        atrasada={ciclo.atrasada}
-        reiniciando={recemSalvo !== undefined}
-      />
+          <TrilhoCiclo
+            ultimaEm={ciclo.ultima?.aplicadaEm ?? null}
+            proximaEm={ciclo.proxima}
+            diasRestantes={ciclo.diasRestantes}
+            progresso={ciclo.progresso}
+            atrasada={ciclo.atrasada}
+            reiniciando={recemSalvo !== undefined}
+          />
 
-      {locais.length === 0 ? (
-        <p className="vazio">
-          Cadastre seus locais de aplicação em <Link href="/ajustes">Ajustes</Link> para o
-          rodízio começar.
-        </p>
-      ) : (
-        <>
-          {sugestao && detalheSugerido && (
-            <div className="sugestao" data-alerta={sugestao.emAlerta}>
-              <span className="rotulo">Próximo local</span>
-              <strong>{sugestao.local.nome}</strong>
-              <span className="sugestao__detalhe">
-                {detalheSugerido.diasDescanso === null
-                  ? 'ainda não usado'
-                  : `parado há ${detalheSugerido.diasDescanso} dias`}
-                {sugestao.emAlerta && ' · nenhum local completou o descanso mínimo'}
-              </span>
-            </div>
+          {locais.length === 0 ? (
+            <p className="vazio">
+              Cadastre seus locais de aplicação em <Link href="/ajustes">Ajustes</Link> para o
+              rodízio começar.
+            </p>
+          ) : (
+            sugestao &&
+            detalheSugerido && (
+              <div className="sugestao" data-alerta={sugestao.emAlerta}>
+                <span className="rotulo">Próximo local</span>
+                <strong>{sugestao.local.nome}</strong>
+                <span className="sugestao__detalhe">
+                  {detalheSugerido.diasDescanso === null
+                    ? 'ainda não usado'
+                    : `parado há ${detalheSugerido.diasDescanso} dias`}
+                  {sugestao.emAlerta && ' · nenhum local completou o descanso mínimo'}
+                </span>
+              </div>
+            )
           )}
-        </>
-      )}
 
-      <Link href="/registrar" className="botao-principal">
-        Registrar aplicação
-      </Link>
+          <Link href="/registrar" className="botao-principal">
+            Registrar aplicação
+          </Link>
+        </div>
 
-      <h2 className="secao">Peso</h2>
-      <BarraMeta
-        resumo={resumo}
-        pesoInicialKg={config.pesoInicialKg}
-        pesoMetaKg={config.pesoMetaKg}
-      />
+        <div>
+          <h2>Peso</h2>
+          <BarraMeta
+            resumo={resumo}
+            pesoInicialKg={config.pesoInicialKg}
+            pesoMetaKg={config.pesoMetaKg}
+          />
+        </div>
+      </div>
 
       {ultima && (
         <p className="ultima">
