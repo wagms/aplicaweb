@@ -138,7 +138,7 @@ O acento é o mesmo azul nos dois, mudando de valor para viver sobre o seu chão
 
 O âmbar carrega significado e não pode ser usado para mais nada: âmbar (`#98510F` claro, `#E39A4E` escuro) é exclusivo de "local ainda não descansou o mínimo". As cores mudam de valor entre os temas, nunca de significado.
 
-**Tipografia.** Fraunces em números e títulos; Public Sans em texto e formulários. Fraunces é uma serifada com eixo óptico variável: nos tamanhos grandes ela ganha contraste e personalidade, e é ela que faz a contagem de dias ser a coisa memorável da tela. Public Sans carrega o resto sem chamar atenção. Sem rótulos em caixa alta espaçada.
+**Tipografia.** Familjen Grotesk em números e títulos; Public Sans em texto e formulários. O sistema é todo sem serifa, por escolha do Wagner em 08/09/2026 — a serifada anterior (Fraunces) saiu. Como as duas famílias são grotescas, o contraste entre display e texto vem de peso e entrelinha, não da forma da letra: títulos em 700 com entrelinha 1,08 e tracking de -0,015em, texto em 400 com 1,55. Sem rótulos em caixa alta espaçada.
 
 **Layout.** O herói é a **régua da semana**: sete dias no topo da tela inicial, com o dia de hoje e os dias de dose marcados por peso e cor da borda superior, não por preenchimento. Abaixo dela vem a contagem em Fraunces grande, e só então os cartões. O mapa do corpo foi REMOVIDO em 08/09/2026, a pedido do Wagner: o desenho não acrescentava nada que a lista de locais com o descanso de cada um já não dissesse, e custava a manutenção de uma silhueta. Onde ele estava, a lista basta. Conteúdo alinhado à esquerda em coluna única; a régua é centrada por ser figura. Nada de cartão para tudo: o cartão é para agrupar dado que se lê junto, e o que separa seção de seção é espaço e linha.
 

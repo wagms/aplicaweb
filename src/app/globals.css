@@ -23,7 +23,7 @@
   --alerta: #98510f; /* exclusivo: local ainda não descansou o mínimo */
 
   /* Tipografia */
-  --fonte-titulo: var(--fonte-fraunces), Georgia, serif;
+  --fonte-titulo: var(--fonte-display), system-ui, sans-serif;
   --fonte-texto: var(--fonte-public-sans), system-ui, sans-serif;
 
   /* Escala de espaço */
@@ -91,12 +91,16 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Com display e texto ambos sem serifa, o contraste tem que vir de peso e
+   entrelinha — nao da forma da letra. Tracking negativo so nos tamanhos
+   grandes, onde a grotesca abre demais. */
 h1,
 h2,
 h3 {
   font-family: var(--fonte-titulo);
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
   margin: 0;
   text-wrap: balance;
 }

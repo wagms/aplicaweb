@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from 'next'
-import { Fraunces, Public_Sans } from 'next/font/google'
+import { Familjen_Grotesk, Public_Sans } from 'next/font/google'
 import { ScriptTema } from '@/ui/ScriptTema'
 import { RegistrarSW } from '@/ui/RegistrarSW'
 import './globals.css'
 
-const fraunces = Fraunces({
+const display = Familjen_Grotesk({
   subsets: ['latin'],
-  variable: '--fonte-fraunces',
+  variable: '--fonte-display',
   display: 'swap',
 })
 
@@ -32,7 +32,7 @@ export const viewport: Viewport = {
 
 export default function LayoutRaiz({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" className={`${fraunces.variable} ${publicSans.variable}`}>
+    <html lang="pt-BR" className={`${display.variable} ${publicSans.variable}`}>
       <head>
         <ScriptTema />
       </head>
