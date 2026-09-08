@@ -35,9 +35,19 @@ export async function entrar(
     return { erro: analise.error.issues[0].message }
   }
 
-  const usuario = await prisma.usuario.findUnique({
-    where: { email: analise.data.email },
-  })
+  // Falha de infraestrutura não pode virar tela de erro do Next: quem está
+  // entrando vê uma tela preta sem pista, e a causa só existe no log da
+  // hospedagem. A mensagem fica genérica de propósito — detalhe de conexão não
+  // é assunto de quem está na tela de login — e a causa vai para o log.
+  let usuario: Awaited<ReturnType<typeof prisma.usuario.findUnique>>
+  try {
+    usuario = await prisma.usuario.findUnique({
+      where: { email: analise.data.email },
+    })
+  } catch (causa) {
+    console.error('[entrar] falha ao consultar o banco de dados', causa)
+    return { erro: 'Não foi possível falar com o banco de dados. Tente de novo em instantes.' }
+  }
 
   // A verificação roda sempre, mesmo com e-mail inexistente, contra um hash-isca constante:
   // isso mantém o tempo de resposta igual nos dois casos e evita que a duração da requisição
