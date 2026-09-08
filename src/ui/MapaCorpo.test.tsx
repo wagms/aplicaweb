@@ -51,6 +51,23 @@ describe('MapaCorpo', () => {
     expect(screen.getByTestId('zona-c')).toHaveAttribute('data-preenchimento', '1')
   })
 
+  it('trava o raio em número finito quando diasDescanso é negativo', () => {
+    const estadosComNegativo: EstadoLocal[] = [
+      {
+        local: { id: 'd', nome: 'Coxa esquerda', zona: 'COXA_ESQ', ordem: 4 },
+        ultimaAplicacaoEm: new Date('2026-09-20T09:00:00-03:00'),
+        diasDescanso: -14,
+        elegivel: false,
+      },
+    ]
+    render(<MapaCorpo estados={estadosComNegativo} descansoMinimoDias={28} />)
+
+    expect(screen.getByTestId('zona-d')).toHaveAttribute('data-preenchimento', '0')
+    const nivel = screen.getByTestId('zona-d').querySelector('.mapa__nivel')
+    expect(nivel).not.toBeNull()
+    expect(Number.isFinite(Number(nivel!.getAttribute('r')))).toBe(true)
+  })
+
   it('é só leitura sem onSelecionar', () => {
     render(<MapaCorpo estados={estados} descansoMinimoDias={28} />)
     expect(screen.queryAllByRole('button')).toHaveLength(0)

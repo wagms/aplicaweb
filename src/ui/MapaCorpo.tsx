@@ -111,7 +111,9 @@ function ZonaMapa({
 
 function calcularPreenchimento(diasDescanso: number | null, descansoMinimoDias: number): number {
   if (diasDescanso === null) return 1
-  return Math.round(Math.min(1, diasDescanso / descansoMinimoDias) * 100) / 100
+  // Math.max com piso zero é defesa em profundidade: mesmo que o domínio volte a produzir um
+  // diasDescanso negativo por algum caminho futuro, a raiz abaixo nunca recebe número negativo.
+  return Math.round(Math.max(0, Math.min(1, diasDescanso / descansoMinimoDias)) * 100) / 100
 }
 
 function descrever(estado: EstadoLocal): string {

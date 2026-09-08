@@ -54,6 +54,31 @@ describe('estadoLocais', () => {
     const [estado] = estadoLocais([local('a', 1)], aplicacoes, referencia, 28)
     expect(estado.diasDescanso).toBeNull()
   })
+
+  it('ignora aplicação posterior à data de referência, tratando o local como nunca usado até ali', () => {
+    const aplicacoes = [aplicacao('a', '2026-09-20T09:00:00-03:00')]
+    const [estado] = estadoLocais([local('a', 1)], aplicacoes, referencia, 28)
+    expect(estado.ultimaAplicacaoEm).toBeNull()
+    expect(estado.diasDescanso).toBeNull()
+    expect(estado.elegivel).toBe(true)
+  })
+
+  it('com uma aplicação antes e outra depois da referência, conta o descanso a partir da anterior', () => {
+    const aplicacoes = [
+      aplicacao('a', '2026-08-01T09:00:00-03:00'),
+      aplicacao('a', '2026-09-20T09:00:00-03:00'),
+    ]
+    const [estado] = estadoLocais([local('a', 1)], aplicacoes, referencia, 28)
+    expect(estado.ultimaAplicacaoEm).toEqual(new Date('2026-08-01T09:00:00-03:00'))
+    expect(estado.diasDescanso).toBe(36)
+    expect(estado.elegivel).toBe(true)
+  })
+
+  it('nunca devolve diasDescanso negativo, mesmo com referência anterior a toda aplicação do local', () => {
+    const aplicacoes = [aplicacao('a', '2026-10-05T09:00:00-03:00')]
+    const [estado] = estadoLocais([local('a', 1)], aplicacoes, referencia, 28)
+    expect(estado.diasDescanso === null || estado.diasDescanso >= 0).toBe(true)
+  })
 })
 
 describe('proximoLocal', () => {

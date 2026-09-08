@@ -4,7 +4,11 @@ import type { AplicacaoRegistro, LocalRegistro } from './tipos'
 export type EstadoLocal = {
   local: LocalRegistro
   ultimaAplicacaoEm: Date | null
-  /** Dias de descanso na data de referência. `null` quando o local nunca foi usado. */
+  /**
+   * Dias de descanso na data de referência. `null` quando o local nunca foi usado até ali —
+   * o mesmo vale para um local cuja única aplicação é posterior à referência: ela é ignorada,
+   * e o local conta como ainda não usado naquele ponto do tempo.
+   */
   diasDescanso: number | null
   elegivel: boolean
 }
@@ -21,13 +25,17 @@ export function estadoLocais(
   descansoMinimoDias: number,
 ): EstadoLocal[] {
   return locais.map((local) => {
-    const doLocal = aplicacoes.filter((a) => a.localId === local.id)
+    // Só aplicações até a data de referência contam: uma aplicação futura em relação a ela
+    // não é "descanso" nenhum, é ruído — do contrário diasEntre devolveria um número negativo.
+    const doLocalAteAqui = aplicacoes.filter(
+      (a) => a.localId === local.id && a.aplicadaEm <= dataReferencia,
+    )
 
-    if (doLocal.length === 0) {
+    if (doLocalAteAqui.length === 0) {
       return { local, ultimaAplicacaoEm: null, diasDescanso: null, elegivel: true }
     }
 
-    const ultimaAplicacaoEm = doLocal.reduce((maior, atual) =>
+    const ultimaAplicacaoEm = doLocalAteAqui.reduce((maior, atual) =>
       atual.aplicadaEm > maior.aplicadaEm ? atual : maior,
     ).aplicadaEm
 
