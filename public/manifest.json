@@ -1,0 +1,14 @@
+{
+  "name": "AplicaWeb",
+  "short_name": "AplicaWeb",
+  "description": "Acompanhe suas aplicações de Mounjaro, o rodízio dos locais e seu progresso.",
+  "start_url": "/inicio",
+  "display": "standalone",
+  "background_color": "#EEF0EC",
+  "theme_color": "#0E6B62",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
