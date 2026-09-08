@@ -126,17 +126,29 @@ Histórico entrou na barra depois: sem ele a tela não tem como ser alcançada, 
 
 ## 6. Identidade visual
 
-**Cor.** Base algodão frio `#EEF0EC`, tinta petróleo `#14262B`, acento verde-petróleo `#0E6B62`. Dois tons carregam significado: `#E4CFC2` (tom de pele, mapa corporal) e âmbar `#A2571A`, usado exclusivamente para "local ainda não descansou o mínimo". O âmbar era `#B5651D`; sobre o fundo claro isso dava 3,78:1, abaixo dos 4,5:1 que o WCAG AA exige, e o tom é usado como texto. `#A2571A` dá 4,68:1 e mantém a cor.
+A direção se chama **Semana**. A dose é semanal, então a semana é a espinha da interface: antes de ler qualquer número, você vê onde está no ciclo. Escolhida em 08/09/2026, depois que a primeira implementação foi rejeitada por parecer genérica — o que ela era, porque nunca passou por desenho nenhum.
 
-No escuro: fundo `#101E22`, texto algodão, acento `#4FB3A3`, âmbar `#E39A4E`, tom de pele dessaturado. As cores mudam de valor para manter contraste, nunca de significado.
+**Cor.** O par é chão quente com sinal frio, nos dois temas. O tema escuro é o principal, porque é o que se usa de fato; o claro é derivado com o mesmo cuidado.
 
-**Tipografia.** Bricolage Grotesque em números e títulos; Archivo em texto e formulários. Sem rótulos em caixa alta espaçada.
+Escuro: fundo `#1F1C1A` (quente, nunca preto), superfície `#2A2624`, texto `#F0EAE2`, texto suave `#A79E96`, linha `#413A36`, acento `#6E9BE0`, contraste do acento `#141210`.
 
-**Layout.** O herói é o trilho do ciclo — uma linha da última à próxima dose com o marcador de hoje na posição real. O elemento assinatura é o mapa do corpo com os locais preenchidos por tempo de descanso. Conteúdo alinhado à esquerda; trilho e mapa centrados por serem figuras.
+Claro: fundo `#E8E2DA` (massa quente), superfície `#F3EFE9`, texto `#232021`, texto suave `#6B6461`, linha `#CFC7BD`, acento `#2D4A7C`, contraste do acento `#F3EFE9`.
+
+O acento é o mesmo azul nos dois, mudando de valor para viver sobre o seu chão: profundo no claro, elevado no escuro. Azul, e não verde, é uma escolha deliberada — verde é o lugar-comum de aplicativo de saúde, e o app anterior era verde-petróleo.
+
+Duas cores carregam significado e não podem ser usadas para mais nada: âmbar (`#98510F` claro, `#E39A4E` escuro) é exclusivo de "local ainda não descansou o mínimo", e o tom de pele (`#E4CFC2` claro, `#D9B49C` escuro) é exclusivo do mapa do corpo. As cores mudam de valor entre os temas, nunca de significado.
+
+**Tipografia.** Fraunces em números e títulos; Public Sans em texto e formulários. Fraunces é uma serifada com eixo óptico variável: nos tamanhos grandes ela ganha contraste e personalidade, e é ela que faz a contagem de dias ser a coisa memorável da tela. Public Sans carrega o resto sem chamar atenção. Sem rótulos em caixa alta espaçada.
+
+**Layout.** O herói é a **régua da semana**: sete dias no topo da tela inicial, com o dia de hoje e os dias de dose marcados por peso e cor da borda superior, não por preenchimento. Abaixo dela vem a contagem em Fraunces grande, e só então os cartões. O elemento assinatura continua sendo o mapa do corpo, agora desenhado como silhueta anatômica de verdade e não como retângulos arredondados; o tamanho de cada ponto mostra quanto o local já descansou, então a informação vive na forma além da cor. Conteúdo alinhado à esquerda em coluna única; régua e mapa centrados por serem figuras. Nada de cartão para tudo: o cartão é para agrupar dado que se lê junto, e o que separa seção de seção é espaço e linha.
+
+**Controles.** Nenhum controle nativo aparente. As doses são um seletor segmentado, não radio buttons. "Em uso" é um interruptor desenhado, não o checkbox azul do sistema. `select` e `input[type=datetime-local]` recebem tratamento próprio, incluindo `:-webkit-autofill`, que sem estilo pinta o campo de branco-azulado dentro do tema escuro.
+
+**Tela grande.** Não é a coluna do celular esticada. A partir de 60rem, Início e Progresso usam duas colunas — a régua e a contagem à esquerda, mapa e rodízio à direita — e a navegação vira uma barra lateral com a marca no topo. Abaixo disso, coluna única com a navegação fixa no rodapé, que é a forma certa no celular.
 
 **Movimento.** Um único momento no app inteiro: ao salvar uma aplicação, o local escolhido esvazia no mapa e o trilho reinicia. Sem animação de entrada em cartões nem transição em cada hover.
 
-**Piso de qualidade.** Responsivo até o celular, foco de teclado visível, `prefers-reduced-motion` respeitado, contraste acessível nos dois temas.
+**Piso de qualidade.** Responsivo do celular ao monitor, foco de teclado visível, `prefers-reduced-motion` respeitado, contraste AA nos dois temas. Sair e alternar claro/escuro precisam ser alcançáveis de qualquer tela, não enterrados no fim dos Ajustes.
 
 ## 7. Arquitetura
 

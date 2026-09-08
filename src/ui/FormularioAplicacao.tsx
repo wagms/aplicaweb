@@ -67,7 +67,7 @@ export function FormularioAplicacao({
               checked={Number(doseMg) === dose}
               onChange={() => setDoseMg(dose)}
             />
-            {formatarNumero(dose)} mg
+            <span>{formatarNumero(dose)} mg</span>
           </label>
         ))}
       </fieldset>

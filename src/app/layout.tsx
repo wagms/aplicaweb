@@ -1,18 +1,18 @@
 import type { Metadata, Viewport } from 'next'
-import { Archivo, Bricolage_Grotesque } from 'next/font/google'
+import { Fraunces, Public_Sans } from 'next/font/google'
 import { ScriptTema } from '@/ui/ScriptTema'
 import { RegistrarSW } from '@/ui/RegistrarSW'
 import './globals.css'
 
-const bricolage = Bricolage_Grotesque({
+const fraunces = Fraunces({
   subsets: ['latin'],
-  variable: '--fonte-bricolage',
+  variable: '--fonte-fraunces',
   display: 'swap',
 })
 
-const archivo = Archivo({
+const publicSans = Public_Sans({
   subsets: ['latin'],
-  variable: '--fonte-archivo',
+  variable: '--fonte-public-sans',
   display: 'swap',
 })
 
@@ -32,7 +32,7 @@ export const viewport: Viewport = {
 
 export default function LayoutRaiz({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" className={`${bricolage.variable} ${archivo.variable}`}>
+    <html lang="pt-BR" className={`${fraunces.variable} ${publicSans.variable}`}>
       <head>
         <ScriptTema />
       </head>

@@ -46,7 +46,7 @@ export function SeletorTema() {
             checked={tema === opcao.valor}
             onChange={() => escolher(opcao.valor)}
           />
-          {opcao.rotulo}
+          <span>{opcao.rotulo}</span>
         </label>
       ))}
     </fieldset>

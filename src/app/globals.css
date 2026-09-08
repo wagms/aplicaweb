@@ -1,60 +1,82 @@
 /* ==========================================================================
-   Tokens de cor — modo claro (padrão) e modo escuro (media query e/ou
-   `data-tema` escolhido pelo usuário via SeletorTema)
+   AplicaWeb — direção visual "Semana" (spec, seção 6)
+
+   A dose é semanal, então a semana é a espinha: a régua de sete dias vem
+   antes de qualquer número. Chão quente, sinal frio, nos dois temas.
+
+   O tema escuro é o principal — é o que se usa de fato. O claro é derivado
+   com o mesmo cuidado, e todo par de cores foi conferido contra o WCAG AA.
    ========================================================================== */
 
 :root {
-  --fundo: #eef0ec;
-  --fundo-elevado: #e5e8e3;
-  --texto: #14262b;
-  --texto-suave: #4d6168;
-  --acento: #0e6b62;
-  --acento-contraste: #ffffff;
-  --pele: #e4cfc2;
-  --alerta: #a2571a;
-  --linha: #d3d8d2;
+  /* Tema claro */
+  --fundo: #e8e2da;
+  --superficie: #f3efe9;
+  --texto: #232021;
+  --texto-suave: #6b6461;
+  --linha: #cfc7bd;
+  --acento: #2d4a7c;
+  --acento-contraste: #f3efe9;
+  --acento-tenue: #dcdfe8;
 
-  /* Tipografia: Bricolage Grotesque em números e títulos, Archivo em texto */
-  --fonte-titulo: var(--fonte-bricolage), system-ui, sans-serif;
-  --fonte-texto: var(--fonte-archivo), system-ui, sans-serif;
+  /* Cores com significado, nunca decorativas */
+  --alerta: #98510f; /* exclusivo: local ainda não descansou o mínimo */
+  --pele: #e4cfc2; /* exclusivo: mapa do corpo */
 
-  --passo: 0.5rem;
-  --raio: 10px;
+  /* Tipografia */
+  --fonte-titulo: var(--fonte-fraunces), Georgia, serif;
+  --fonte-texto: var(--fonte-public-sans), system-ui, sans-serif;
+
+  /* Escala de espaço */
+  --e1: 0.25rem;
+  --e2: 0.5rem;
+  --e3: 0.75rem;
+  --e4: 1rem;
+  --e5: 1.5rem;
+  --e6: 2rem;
+  --e7: 3rem;
+
+  /* Raio por papel, não um só para tudo */
+  --raio-cartao: 14px;
+  --raio-controle: 10px;
+  --raio-pilula: 999px;
+
   --largura-texto: 62ch;
+  --sombra-cartao: none;
 }
 
-/* Segue a preferência do sistema operacional, a menos que o usuário tenha
-   escolhido "claro" explicitamente. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-tema='claro']) {
-    --fundo: #101e22;
-    --fundo-elevado: #17282d;
-    --texto: #eef0ec;
-    --texto-suave: #9db0b3;
-    --acento: #4fb3a3;
-    --acento-contraste: #0b171a;
-    --pele: #d8c3b6;
+    --fundo: #1f1c1a;
+    --superficie: #2a2624;
+    --texto: #f0eae2;
+    --texto-suave: #a79e96;
+    --linha: #413a36;
+    --acento: #6e9be0;
+    --acento-contraste: #141210;
+    --acento-tenue: #2b3440;
     --alerta: #e39a4e;
-    --linha: #26383d;
+    --pele: #d9b49c;
+    --sombra-cartao: none;
   }
 }
 
-/* Escolha explícita do usuário (SeletorTema / ScriptTema), independe do
-   sistema. */
 :root[data-tema='escuro'] {
-  --fundo: #101e22;
-  --fundo-elevado: #17282d;
-  --texto: #eef0ec;
-  --texto-suave: #9db0b3;
-  --acento: #4fb3a3;
-  --acento-contraste: #0b171a;
-  --pele: #d8c3b6;
+  --fundo: #1f1c1a;
+  --superficie: #2a2624;
+  --texto: #f0eae2;
+  --texto-suave: #a79e96;
+  --linha: #413a36;
+  --acento: #6e9be0;
+  --acento-contraste: #141210;
+  --acento-tenue: #2b3440;
   --alerta: #e39a4e;
-  --linha: #26383d;
+  --pele: #d9b49c;
+  --sombra-cartao: none;
 }
 
 /* ==========================================================================
-   Reset e elementos base
+   Base
    ========================================================================== */
 
 * {
@@ -68,126 +90,67 @@ body {
   font-family: var(--fonte-texto);
   font-size: 1rem;
   line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
 }
 
 h1,
 h2,
 h3 {
   font-family: var(--fonte-titulo);
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
+  font-weight: 700;
+  line-height: 1.1;
   margin: 0;
+  text-wrap: balance;
 }
 
 h1 {
-  font-size: 1.75rem;
+  font-size: 1.9rem;
+}
+
+h2 {
+  font-size: 1.3rem;
 }
 
 p {
   max-width: var(--largura-texto);
+  margin: 0;
 }
 
 a {
   color: var(--acento);
+  text-underline-offset: 0.2em;
 }
 
 :focus-visible {
   outline: 2px solid var(--acento);
   outline-offset: 2px;
+  border-radius: 3px;
 }
 
-/* ==========================================================================
-   Formulários e botões
-   ========================================================================== */
-
-button {
-  font: inherit;
-  border: 1px solid transparent;
-  border-radius: var(--raio);
-  padding: 0.7rem 1.1rem;
-  background: var(--acento);
-  color: var(--acento-contraste);
-  cursor: pointer;
+/* Título de seção: espaço acima e uma linha, em vez de mais um cartão. */
+.secao {
+  margin-top: var(--e6);
+  padding-top: var(--e4);
+  border-top: 1px solid var(--linha);
 }
 
-button[disabled] {
-  opacity: 0.6;
-  cursor: progress;
-}
-
-.formulario {
-  display: grid;
-  gap: calc(var(--passo) * 0.75);
-  max-width: 26rem;
-}
-
-.formulario label {
+.ajuda,
+.entrar__linha,
+.lancar__ajuda {
   color: var(--texto-suave);
+  font-size: 0.9375rem;
 }
 
-input,
-select,
-textarea {
-  font: inherit;
-  color: inherit;
-  background: var(--fundo-elevado);
-  border: 1px solid var(--linha);
-  border-radius: var(--raio);
-  padding: 0.6rem 0.7rem;
-}
-
-/* DESVIO do brief (Step 5): o brief literal usa var(--alerta) aqui, mas
-   --alerta é o âmbar reservado exclusivamente para "local ainda não
-   descansou o mínimo" (CLAUDE.md e spec, linha 127). Erro de formulário
-   usa peso e cor de texto normal em vez de uma cor nova — ver relatório da
-   Task 9 para a decisão completa e pedido de confirmação. */
-.erro {
-  color: var(--texto);
-  font-weight: 600;
-}
-
-/* ==========================================================================
-   Tela de login
-   ========================================================================== */
-
-/* Entrar e trocar senha são telas de uma coisa só: centralizadas na janela em
-   vez de penduradas no topo. svh, não vh, porque no celular a barra do
-   navegador entra e sai e vh conta a janela sem ela. */
-.entrar {
-  max-width: 26rem;
-  margin: 0 auto;
-  padding: 3rem 1.25rem;
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.entrar__linha {
+.vazio {
   color: var(--texto-suave);
+  background: var(--superficie);
+  border-radius: var(--raio-cartao);
+  padding: var(--e4);
+  margin-top: var(--e4);
 }
 
 /* ==========================================================================
-   Seletor de tema
-   ========================================================================== */
-
-.seletor-tema {
-  display: flex;
-  gap: 1rem;
-  border: 1px solid var(--linha);
-  border-radius: var(--raio);
-  padding: 0.75rem 1rem;
-}
-
-.seletor-tema label {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-}
-
-/* ==========================================================================
-   Casca das telas autenticadas: navegação + área de conteúdo
+   Casca — celular: coluna com barra fixa embaixo. Monitor: trilha lateral.
    ========================================================================== */
 
 .casca {
@@ -197,85 +160,410 @@ textarea {
 }
 
 .conteudo {
-  padding: 1.25rem 1.25rem 1.5rem;
-  max-width: 68rem;
+  padding: var(--e5) var(--e4) var(--e7);
+  max-width: 64rem;
   margin: 0 auto;
   width: 100%;
 }
 
 .navegacao {
   order: 2;
+  position: sticky;
+  bottom: 0;
   display: flex;
-  justify-content: space-around;
-  gap: 0.25rem;
-  padding: 0.5rem 0.5rem calc(0.5rem + env(safe-area-inset-bottom));
-  background: var(--fundo-elevado);
+  justify-content: space-between;
+  gap: var(--e1);
+  padding: var(--e2) var(--e2) calc(var(--e2) + env(safe-area-inset-bottom));
+  background: var(--superficie);
   border-top: 1px solid var(--linha);
 }
 
+.navegacao__marca {
+  display: none;
+}
+
 .navegacao__item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
   color: var(--texto-suave);
   text-decoration: none;
-  padding: 0.5rem 0.6rem;
-  border-radius: var(--raio);
-  font-size: 0.9rem;
+  padding: var(--e2) var(--e1);
+  border-radius: var(--raio-controle);
+  font-size: 0.6875rem;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.navegacao__item svg {
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .navegacao__item[aria-current='page'] {
   color: var(--acento);
-  background: var(--fundo);
-}
-
-/* A partir de 960px a navegação vira lateral fixa em vez de barra inferior. */
-@media (min-width: 60rem) {
-  .casca {
-    grid-template-rows: none;
-    grid-template-columns: 14rem 1fr;
-  }
-
-  .navegacao {
-    order: 0;
-    flex-direction: column;
-    justify-content: flex-start;
-    border-top: none;
-    border-right: 1px solid var(--linha);
-    padding: 1.5rem 1rem;
-  }
-
-  .conteudo {
-    padding: 2rem;
-  }
+  background: var(--acento-tenue);
 }
 
 /* ==========================================================================
-   Movimento reduzido — respeita a preferência do sistema
+   Cabeçalho de tela
    ========================================================================== */
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
+.cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e4);
+  margin-bottom: var(--e5);
+}
+
+.inicio__saudacao {
+  color: var(--texto-suave);
+  font-family: var(--fonte-texto);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  margin-bottom: var(--e2);
 }
 
 /* ==========================================================================
-   Trilho do ciclo — última dose até a próxima, marcador de hoje na posição
-   real. Estado de atraso é expresso por estrutura e ênfase, nunca por matiz:
-   o âmbar (--alerta) é exclusivo de "local ainda não descansou o mínimo" e
-   não pode ser gasto aqui.
+   Botões — três papéis, três pesos. Nunca o mesmo botão para tudo.
+   ========================================================================== */
+
+button,
+.botao-principal,
+.botao-secundario,
+.botao-discreto,
+.botao-perigo {
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: var(--raio-controle);
+  border: 1px solid transparent;
+  padding: 0.8rem 1.1rem;
+  text-decoration: none;
+  text-align: center;
+  display: inline-block;
+}
+
+button,
+.botao-principal {
+  background: var(--acento);
+  color: var(--acento-contraste);
+}
+
+.botao-principal {
+  display: block;
+  width: 100%;
+  font-size: 1.0625rem;
+  padding: 0.95rem 1.1rem;
+}
+
+.botao-secundario {
+  background: transparent;
+  color: var(--acento);
+  border-color: var(--linha);
+}
+
+.botao-discreto {
+  background: transparent;
+  color: var(--texto-suave);
+  border-color: var(--linha);
+  font-weight: 500;
+  padding: 0.55rem 0.85rem;
+  font-size: 0.9375rem;
+}
+
+.botao-perigo {
+  background: transparent;
+  color: var(--texto);
+  border-color: var(--linha);
+  font-weight: 500;
+}
+
+button[disabled] {
+  opacity: 0.55;
+  cursor: progress;
+}
+
+/* ==========================================================================
+   Formulários — nenhum controle nativo aparente
+   ========================================================================== */
+
+.formulario {
+  display: grid;
+  gap: var(--e4);
+  max-width: 26rem;
+}
+
+.formulario label,
+.rotulo {
+  display: block;
+  color: var(--texto-suave);
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-bottom: var(--e1);
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+  color: var(--texto);
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-controle);
+  padding: 0.7rem 0.8rem;
+  width: 100%;
+}
+
+input::placeholder {
+  color: var(--texto-suave);
+}
+
+/* O autofill do navegador pinta o campo de branco-azulado dentro do tema
+   escuro. Sem isto a tela de Contas parece quebrada. */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--texto);
+  -webkit-box-shadow: 0 0 0 100px var(--superficie) inset;
+  caret-color: var(--texto);
+}
+
+select {
+  appearance: none;
+  padding-right: 2.2rem;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 1.05rem) 55%, calc(100% - 0.75rem) 55%;
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+}
+
+input[type='datetime-local'],
+input[type='date'] {
+  min-height: 3rem;
+}
+
+input[type='datetime-local']::-webkit-calendar-picker-indicator,
+input[type='date']::-webkit-calendar-picker-indicator {
+  filter: invert(0.5);
+  cursor: pointer;
+}
+
+fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+legend {
+  padding: 0;
+  color: var(--texto-suave);
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-bottom: var(--e2);
+}
+
+.erro {
+  color: var(--texto);
+  background: var(--superficie);
+  border-left: 3px solid var(--acento);
+  border-radius: 0 var(--raio-controle) var(--raio-controle) 0;
+  padding: var(--e3) var(--e4);
+  font-weight: 500;
+}
+
+/* Aviso de local não descansado: o âmbar carrega o significado, e o texto
+   diz a mesma coisa para quem não distingue a cor. */
+.aviso {
+  color: var(--alerta);
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+
+/* ==========================================================================
+   Seletor segmentado — as doses. Radio button nativo não aparece.
+   ========================================================================== */
+
+.doses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e2);
+}
+
+/* O fieldset é flex, então a legenda precisa ocupar a linha inteira sozinha. */
+.doses legend,
+.seletor-tema legend {
+  float: left;
+  width: 100%;
+}
+
+.doses label {
+  flex: 1 1 4.5rem;
+  margin: 0;
+  position: relative;
+}
+
+.doses input {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+
+.doses span {
+  display: block;
+  text-align: center;
+  padding: 0.7rem 0.4rem;
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-controle);
+  background: var(--superficie);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+.doses input:checked + span {
+  background: var(--acento);
+  border-color: var(--acento);
+  color: var(--acento-contraste);
+  font-weight: 700;
+}
+
+.doses input:focus-visible + span {
+  outline: 2px solid var(--acento);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Interruptor — "Em uso". Substitui o checkbox azul do sistema.
+   ========================================================================== */
+
+.ativo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e2);
+  color: var(--texto-suave);
+  font-size: 0.9375rem;
+  cursor: pointer;
+  margin: 0;
+}
+
+.ativo input {
+  appearance: none;
+  width: 2.6rem;
+  height: 1.5rem;
+  flex: 0 0 auto;
+  border-radius: var(--raio-pilula);
+  background: var(--linha);
+  border: none;
+  position: relative;
+  cursor: pointer;
+  padding: 0;
+}
+
+.ativo input::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 50%;
+  background: var(--superficie);
+}
+
+.ativo input:checked {
+  background: var(--acento);
+}
+
+.ativo input:checked::after {
+  left: auto;
+  right: 3px;
+}
+
+/* ==========================================================================
+   Régua da semana — o herói da tela inicial
+   ========================================================================== */
+
+.semana {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--e1);
+  margin-bottom: var(--e5);
+}
+
+.semana__dia {
+  text-align: center;
+  border-top: 3px solid var(--linha);
+  padding: var(--e2) 0 var(--e1);
+  color: var(--texto-suave);
+  font-size: 0.75rem;
+  line-height: 1.3;
+}
+
+.semana__dia b {
+  display: block;
+  font-family: var(--fonte-titulo);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  color: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+.semana__dia[data-hoje='true'] {
+  border-top-color: var(--acento);
+  color: var(--acento);
+}
+
+.semana__dia[data-dose='true'] {
+  border-top-color: var(--texto);
+  color: var(--texto);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   Contagem e trilho do ciclo
    ========================================================================== */
 
 .trilho {
-  margin: 0 auto 2rem;
-  max-width: 32rem;
-  text-align: center;
+  margin-bottom: var(--e5);
+}
+
+.trilho--vazio {
+  color: var(--texto-suave);
+  background: var(--superficie);
+  border-radius: var(--raio-cartao);
+  padding: var(--e4);
+}
+
+.trilho__contagem {
+  font-family: var(--fonte-titulo);
+  font-size: clamp(2.75rem, 12vw, 3.75rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  margin: 0 0 var(--e2);
+}
+
+.trilho[data-atrasada='true'] .trilho__contagem {
+  color: var(--alerta);
 }
 
 .trilho__desenho {
   width: 100%;
-  height: 2.5rem;
+  height: 1.75rem;
   overflow: visible;
 }
 
@@ -311,31 +599,50 @@ textarea {
   display: flex;
   justify-content: space-between;
   color: var(--texto-suave);
-  font-size: 0.9rem;
-}
-
-.trilho__contagem {
-  font-family: var(--fonte-titulo);
-  font-size: 1.6rem;
-  margin: 0.35rem auto 0;
-}
-
-.trilho[data-atrasada='true'] .trilho__contagem {
-  font-weight: 600;
-}
-
-.trilho--vazio {
-  color: var(--texto-suave);
+  font-size: 0.8125rem;
+  margin-top: var(--e1);
 }
 
 /* ==========================================================================
-   Mapa do corpo — elemento assinatura: locais de aplicação preenchidos
-   conforme o tempo de descanso; âmbar marca a zona ainda não elegível
+   Cartões — agrupam dado que se lê junto. Não é o invólucro de tudo.
+   ========================================================================== */
+
+.sugestao,
+.ultima {
+  background: var(--superficie);
+  border-radius: var(--raio-cartao);
+  padding: var(--e4);
+  margin-top: var(--e4);
+}
+
+.sugestao {
+  font-size: 1.0625rem;
+}
+
+.sugestao strong {
+  font-family: var(--fonte-titulo);
+  font-size: 1.35rem;
+  font-weight: 700;
+  display: block;
+}
+
+.sugestao[data-alerta='true'] {
+  color: var(--alerta);
+}
+
+.ultima {
+  color: var(--texto-suave);
+  font-size: 0.9375rem;
+}
+
+/* ==========================================================================
+   Mapa do corpo
    ========================================================================== */
 
 .mapa {
   display: flex;
   justify-content: center;
+  margin: var(--e4) 0;
 }
 
 .mapa__desenho {
@@ -345,9 +652,7 @@ textarea {
 }
 
 .mapa__silhueta {
-  fill: var(--fundo-elevado);
-  stroke: var(--linha);
-  stroke-width: 1;
+  fill: var(--superficie);
 }
 
 .mapa__anel {
@@ -374,195 +679,149 @@ textarea {
 
 .mapa__zona[data-selecionado='true'] .mapa__anel {
   stroke: var(--texto);
-  stroke-width: 3;
+  stroke-width: 2.5;
 }
 
 /* ==========================================================================
-   Tela Início — saudação, sugestão de próximo local e atalho de registro
+   Listas de local — no formulário e no progresso
    ========================================================================== */
 
-.inicio__saudacao {
-  margin-bottom: 1.5rem;
+/* `.locais` é o fieldset inteiro — mapa, legenda e lista. Só a lista é grade. */
+.rodizio,
+.locais__lista {
+  list-style: none;
+  margin: var(--e4) 0 0;
+  padding: 0;
+  display: grid;
+  gap: var(--e2);
 }
 
-.sugestao {
-  text-align: center;
-  max-width: 32rem;
-  margin: 1rem auto 1.5rem;
-}
-
-.sugestao[data-alerta='true'] {
-  color: var(--alerta);
-}
-
-.botao-principal {
-  display: block;
-  text-align: center;
-  text-decoration: none;
-  background: var(--acento);
-  color: var(--acento-contraste);
-  border-radius: var(--raio);
-  padding: 0.9rem 1.25rem;
-  max-width: 32rem;
-  margin: 0 auto;
-  font-size: 1.05rem;
-}
-
-.ultima,
-.vazio {
-  text-align: center;
-  color: var(--texto-suave);
-  max-width: 32rem;
-  margin: 1rem auto 0;
-}
-
-.formulario--aplicacao {
-  max-width: 32rem;
-}
-
-.doses,
-.locais {
-  border: 1px solid var(--linha);
-  border-radius: var(--raio);
-  padding: 0.75rem 1rem 1rem;
-}
-
-.doses {
+.locais__lista li,
+.rodizio li {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e3);
+  background: var(--superficie);
+  border-radius: var(--raio-controle);
+  padding: var(--e3) var(--e4);
 }
 
-.doses label,
 .locais__lista label {
   display: flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: var(--e2);
+  width: 100%;
+  margin: 0;
+  color: var(--texto);
+  font-size: 1rem;
+  cursor: pointer;
 }
 
-.locais__lista {
-  list-style: none;
-  margin: 1rem 0 0;
+.locais__descanso {
+  margin-left: auto;
+}
+
+.locais input[type='radio'] {
+  appearance: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  flex: 0 0 auto;
+  border: 2px solid var(--linha);
+  border-radius: 50%;
   padding: 0;
-  display: grid;
-  gap: 0.5rem;
+}
+
+.locais input[type='radio']:checked {
+  border-color: var(--acento);
+  border-width: 6px;
 }
 
 .locais__descanso {
   color: var(--texto-suave);
-  font-size: 0.9rem;
-  margin-left: auto;
+  font-size: 0.875rem;
+  text-align: right;
 }
 
-.locais__descanso[data-elegivel='false'] {
+.locais__descanso[data-elegivel='false'],
+.rodizio li[data-elegivel='false'] {
   color: var(--alerta);
 }
 
-.aviso {
-  color: var(--alerta);
-  border-left: 3px solid var(--alerta);
-  padding-left: 0.75rem;
-}
-
-.cabecalho {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1.25rem;
-}
-
-.botao-secundario {
-  color: var(--acento);
-  text-decoration: none;
-  border: 1px solid var(--acento);
-  border-radius: var(--raio);
-  padding: 0.45rem 0.8rem;
-  font-size: 0.95rem;
-}
+/* ==========================================================================
+   Histórico
+   ========================================================================== */
 
 .historico {
   list-style: none;
-  margin: 0;
+  margin: var(--e4) 0 0;
   padding: 0;
   display: grid;
-  gap: 1px;
-  background: var(--linha);
-  border-block: 1px solid var(--linha);
+  gap: var(--e2);
 }
 
-.historico__item a {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 0.75rem;
-  padding: 0.85rem 0.5rem;
-  background: var(--fundo);
+.historico__item {
+  display: block;
+  background: var(--superficie);
+  border-radius: var(--raio-cartao);
+  padding: var(--e4);
   color: inherit;
   text-decoration: none;
 }
 
 .historico__data {
   font-family: var(--fonte-titulo);
-  min-width: 9rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  display: block;
 }
 
 .historico__detalhe {
   color: var(--texto-suave);
-}
-
-.excluir {
-  margin-top: 2.5rem;
-  max-width: 32rem;
-}
-
-/* DESVIO do brief (Task 14): o brief literal usa var(--alerta) nas duas regras
-   abaixo, mas --alerta é o âmbar reservado exclusivamente para "local ainda
-   não descansou o mínimo" (ver ruling permanente, Task 9). Afordância de
-   exclusão e botão destrutivo carregam outro significado, então o aviso vem
-   de estrutura e texto (disclosure fechado + frase "Não dá para desfazer"),
-   não de cor. */
-.excluir summary {
-  cursor: pointer;
-  color: var(--texto-suave);
-}
-
-.botao-perigo {
-  background: transparent;
-  color: var(--texto);
-  border: 1px solid var(--linha);
+  font-size: 0.9375rem;
 }
 
 /* ==========================================================================
-   Lançamento de histórico anterior em sequência
+   Progresso — números e gráfico
    ========================================================================== */
 
-.lancar__ajuda,
-.lancar__contador {
-  color: var(--texto-suave);
-}
-
-.lancar {
+.numeros {
   display: grid;
-  gap: 2rem;
-  align-items: start;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--e2);
+  margin-top: var(--e4);
 }
 
-.lancar__mapa h2 {
-  font-size: 1.1rem;
-  margin-bottom: 0.75rem;
+.numeros > div {
+  background: var(--superficie);
+  border-radius: var(--raio-cartao);
+  padding: var(--e4);
 }
 
-@media (min-width: 60rem) {
-  .lancar {
-    grid-template-columns: minmax(0, 32rem) minmax(0, 18rem);
-  }
+.numeros dt,
+.numeros .rotulo {
+  color: var(--texto-suave);
+  font-size: 0.8125rem;
+  margin-bottom: var(--e1);
+}
+
+.numeros dd,
+.destaque {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
 }
 
 .grafico {
   width: 100%;
-  max-width: 40rem;
   height: auto;
-  margin-bottom: 1.5rem;
+  margin-top: var(--e4);
+  background: var(--superficie);
+  border-radius: var(--raio-cartao);
+  padding: var(--e3);
 }
 
 .grafico__linha {
@@ -570,6 +829,7 @@ textarea {
   stroke: var(--acento);
   stroke-width: 2;
   stroke-linejoin: round;
+  stroke-linecap: round;
 }
 
 .grafico__ponto {
@@ -582,164 +842,274 @@ textarea {
   stroke-dasharray: 4 4;
 }
 
-.numeros {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-  margin: 0 0 1.5rem;
-  max-width: 40rem;
-}
-
-.numeros dt {
-  color: var(--texto-suave);
-  font-size: 0.9rem;
-}
-
-.numeros dd {
-  margin: 0;
-  font-family: var(--fonte-titulo);
-  font-size: 1.5rem;
-}
-
-.destaque {
-  color: var(--acento);
-}
-
-.secao {
-  font-size: 1.15rem;
-  margin: 2rem 0 0.75rem;
-}
-
-.rodizio {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 0.4rem;
-  max-width: 40rem;
-}
-
-.rodizio li {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.5rem 0;
-  border-bottom: 1px solid var(--linha);
-  color: var(--texto-suave);
-}
-
-.rodizio li[data-elegivel='false'] {
-  color: var(--alerta);
-}
-
-@media (min-width: 40rem) {
-  .numeros {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-.ajuda {
-  color: var(--texto-suave);
-}
+/* ==========================================================================
+   Ajustes — locais
+   ========================================================================== */
 
 .locais-ajustes {
   list-style: none;
-  margin: 0 0 1.25rem;
+  margin: var(--e4) 0 0;
   padding: 0;
   display: grid;
-  gap: 0.6rem;
+  gap: var(--e3);
 }
 
-.locais-ajustes form,
-.locais-ajustes__novo {
+.locais-ajustes li {
+  background: var(--superficie);
+  border-radius: var(--raio-cartao);
+  padding: var(--e4);
+}
+
+.locais-ajustes form {
+  display: grid;
+  gap: var(--e3);
+  grid-template-columns: 1fr;
+}
+
+.locais-ajustes__acoes {
   display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e3);
   flex-wrap: wrap;
-  gap: 0.5rem;
-  align-items: center;
 }
 
-.locais-ajustes input[name='nome'] {
-  flex: 1 1 12rem;
+.locais-ajustes__novo {
+  display: grid;
+  gap: var(--e3);
+  margin-top: var(--e4);
+  background: var(--superficie);
+  border-radius: var(--raio-cartao);
+  padding: var(--e4);
 }
 
-.ativo {
+.seletor-tema {
   display: flex;
-  align-items: center;
-  gap: 0.3rem;
-  color: var(--texto-suave);
+  gap: var(--e2);
+  margin-top: var(--e4);
 }
 
-.botao-discreto {
-  background: transparent;
-  color: var(--acento);
-  border-color: var(--linha);
+.seletor-tema label {
+  flex: 1;
+  margin: 0;
+  position: relative;
+}
+
+.seletor-tema input {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+
+.seletor-tema span {
+  display: block;
+  text-align: center;
+  padding: 0.7rem 0.4rem;
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-controle);
+  background: var(--superficie);
+  font-weight: 500;
+  color: var(--texto);
+}
+
+.seletor-tema input:checked + span {
+  background: var(--acento);
+  border-color: var(--acento);
+  color: var(--acento-contraste);
+  font-weight: 700;
+}
+
+.seletor-tema input:focus-visible + span {
+  outline: 2px solid var(--acento);
+  outline-offset: 2px;
 }
 
 /* ==========================================================================
-   Administração de contas
+   Entrar e trocar senha — telas de uma coisa só
+   ========================================================================== */
+
+.entrar {
+  max-width: 24rem;
+  margin: 0 auto;
+  padding: var(--e6) var(--e4);
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--e4);
+}
+
+.entrar h1 {
+  font-size: 2.25rem;
+}
+
+/* ==========================================================================
+   Contas (admin)
    ========================================================================== */
 
 .contas {
   list-style: none;
-  margin: 0 0 1rem;
+  margin: var(--e4) 0 0;
   padding: 0;
   display: grid;
-  gap: 0.75rem;
+  gap: var(--e3);
 }
 
 .contas li {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem 1.5rem;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0.85rem 0;
-  border-bottom: 1px solid var(--linha);
-}
-
-.contas li[data-inativo='true'] {
-  opacity: 0.6;
-}
-
-.contas__identidade {
+  background: var(--superficie);
+  border-radius: var(--raio-cartao);
+  padding: var(--e4);
   display: grid;
+  gap: var(--e3);
+}
+
+.contas__identidade strong {
+  font-family: var(--fonte-titulo);
+  font-size: 1.15rem;
+  display: block;
 }
 
 .contas__meta {
   color: var(--texto-suave);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
 }
 
 .contas__acoes {
   display: flex;
+  gap: var(--e2);
   flex-wrap: wrap;
-  gap: 0.5rem;
   align-items: center;
 }
 
 .redefinir-senha {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  align-items: center;
+  display: grid;
+  gap: var(--e2);
+  border-top: 1px solid var(--linha);
+  padding-top: var(--e3);
 }
 
-.redefinir-senha label {
+.excluir {
+  margin-top: var(--e5);
+}
+
+.excluir summary {
   color: var(--texto-suave);
-  font-size: 0.9rem;
+  cursor: pointer;
+  font-size: 0.9375rem;
 }
 
-.redefinir-senha input {
-  width: 10rem;
+.excluir form {
+  margin-top: var(--e3);
 }
 
 /* ==========================================================================
-   O momento animado — o único do app inteiro, exigido pelo spec: ao salvar uma
-   aplicação, o local escolhido esvazia no mapa e o trilho reinicia. Só roda na
-   volta de /registrar, porque só aí a tela inicial recebe ?salvo=<id>; em
-   qualquer outra visita nada disso é renderizado. O bloco de
-   prefers-reduced-motion lá em cima zera a duração destas animações também.
+   Lançar histórico
    ========================================================================== */
+
+.lancar__contador {
+  color: var(--texto-suave);
+  font-size: 0.9375rem;
+}
+
+.lancar__mapa {
+  margin-top: var(--e5);
+}
+
+.formulario--aplicacao {
+  max-width: 30rem;
+}
+
+/* ==========================================================================
+   Tela grande — deixa de ser a coluna do celular esticada
+   ========================================================================== */
+
+@media (min-width: 60rem) {
+  .casca {
+    grid-template-rows: none;
+    grid-template-columns: 15rem 1fr;
+    min-height: 100dvh;
+  }
+
+  .navegacao {
+    order: 0;
+    position: sticky;
+    top: 0;
+    align-self: start;
+    height: 100dvh;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: var(--e1);
+    padding: var(--e5) var(--e3);
+    border-top: none;
+    border-right: 1px solid var(--linha);
+  }
+
+  .navegacao__marca {
+    display: block;
+    font-family: var(--fonte-titulo);
+    font-size: 1.35rem;
+    font-weight: 700;
+    padding: 0 var(--e3);
+    margin-bottom: var(--e5);
+  }
+
+  .navegacao__item {
+    flex: 0 0 auto;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: var(--e3);
+    width: 100%;
+    padding: var(--e3);
+    font-size: 1rem;
+  }
+
+  .conteudo {
+    padding: var(--e7) var(--e6);
+  }
+
+  .duas-colunas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--e7);
+    align-items: start;
+  }
+
+  .numeros {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .locais-ajustes form {
+    grid-template-columns: 1fr 12rem;
+    align-items: end;
+  }
+
+  .locais-ajustes__acoes {
+    grid-column: 1 / -1;
+  }
+
+  .locais-ajustes__novo {
+    grid-template-columns: 1fr 12rem auto;
+    align-items: end;
+  }
+}
+
+/* ==========================================================================
+   O momento animado — o único do app inteiro, exigido pelo spec: ao salvar
+   uma aplicação, o local escolhido esvazia no mapa e o trilho reinicia. Só
+   roda na volta de /registrar, disparado pelo ?salvo=<id> na URL.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
 
 @keyframes esvaziar {
   from {
@@ -770,8 +1140,8 @@ textarea {
   stroke: var(--acento);
   stroke-width: 1.5;
   stroke-linecap: round;
-  /* view-box, não fill-box: a caixa de uma <line> horizontal tem altura zero, e
-     caixa degenerada é terreno onde os navegadores divergem. */
+  /* view-box, não fill-box: a caixa de uma <line> horizontal tem altura zero,
+     e caixa degenerada é terreno onde os navegadores divergem. */
   transform-box: view-box;
   transform-origin: 2px 6px;
   animation: drenar 900ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
