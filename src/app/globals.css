@@ -630,3 +630,40 @@ textarea {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
+
+.ajuda {
+  color: var(--texto-suave);
+}
+
+.locais-ajustes {
+  list-style: none;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.locais-ajustes form,
+.locais-ajustes__novo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.locais-ajustes input[name='nome'] {
+  flex: 1 1 12rem;
+}
+
+.ativo {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--texto-suave);
+}
+
+.botao-discreto {
+  background: transparent;
+  color: var(--acento);
+  border-color: var(--linha);
+}
