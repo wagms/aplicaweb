@@ -11,7 +11,7 @@
   --acento: #0e6b62;
   --acento-contraste: #ffffff;
   --pele: #e4cfc2;
-  --alerta: #b5651d;
+  --alerta: #a2571a;
   --linha: #d3d8d2;
 
   /* Tipografia: Bricolage Grotesque em números e títulos, Archivo em texto */
@@ -724,4 +724,61 @@ textarea {
 
 .redefinir-senha input {
   width: 10rem;
+}
+
+/* ==========================================================================
+   O momento animado — o único do app inteiro, exigido pelo spec: ao salvar uma
+   aplicação, o local escolhido esvazia no mapa e o trilho reinicia. Só roda na
+   volta de /registrar, porque só aí a tela inicial recebe ?salvo=<id>; em
+   qualquer outra visita nada disso é renderizado. O bloco de
+   prefers-reduced-motion lá em cima zera a duração destas animações também.
+   ========================================================================== */
+
+@keyframes esvaziar {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(var(--nivel-final));
+  }
+}
+
+.mapa__esvaziando {
+  fill: var(--acento);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: esvaziar 900ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes drenar {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+.trilho__reinicio {
+  stroke: var(--acento);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  /* view-box, não fill-box: a caixa de uma <line> horizontal tem altura zero, e
+     caixa degenerada é terreno onde os navegadores divergem. */
+  transform-box: view-box;
+  transform-origin: 2px 6px;
+  animation: drenar 900ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes recuar {
+  from {
+    transform: translateX(calc(var(--recuo) * 1px));
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.trilho__hoje[data-reiniciando='true'] {
+  animation: recuar 900ms cubic-bezier(0.4, 0, 0.2, 1) both;
 }

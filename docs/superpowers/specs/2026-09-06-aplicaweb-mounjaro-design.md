@@ -120,11 +120,13 @@ Tela única exibida logo após o login enquanto `precisaTrocarSenha` for verdade
 Lista de usuários. Criar conta (nome, e-mail, senha temporária, papel). Promover, rebaixar, desativar, resetar senha. Toda conta criada e toda senha resetada marcam `precisaTrocarSenha`. Não dá acesso a aplicações ou pesagens de outros usuários.
 
 ### Navegação
-Celular: barra fixa inferior (Início / Registrar / Progresso / Ajustes). Computador: barra lateral com a mesma estrutura; Início e Progresso lado a lado. Um layout adaptado, não dois apps.
+Celular: barra fixa inferior (Início / Registrar / Histórico / Progresso / Ajustes). Computador: barra lateral com a mesma estrutura; Início e Progresso lado a lado. Um layout adaptado, não dois apps.
+
+Histórico entrou na barra depois: sem ele a tela não tem como ser alcançada, porque nenhuma outra linka para ela.
 
 ## 6. Identidade visual
 
-**Cor.** Base algodão frio `#EEF0EC`, tinta petróleo `#14262B`, acento verde-petróleo `#0E6B62`. Dois tons carregam significado: `#E4CFC2` (tom de pele, mapa corporal) e âmbar `#B5651D`, usado exclusivamente para "local ainda não descansou o mínimo".
+**Cor.** Base algodão frio `#EEF0EC`, tinta petróleo `#14262B`, acento verde-petróleo `#0E6B62`. Dois tons carregam significado: `#E4CFC2` (tom de pele, mapa corporal) e âmbar `#A2571A`, usado exclusivamente para "local ainda não descansou o mínimo". O âmbar era `#B5651D`; sobre o fundo claro isso dava 3,78:1, abaixo dos 4,5:1 que o WCAG AA exige, e o tom é usado como texto. `#A2571A` dá 4,68:1 e mantém a cor.
 
 No escuro: fundo `#101E22`, texto algodão, acento `#4FB3A3`, âmbar `#E39A4E`, tom de pele dessaturado. As cores mudam de valor para manter contraste, nunca de significado.
 

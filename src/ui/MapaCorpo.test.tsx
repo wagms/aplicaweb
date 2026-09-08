@@ -89,3 +89,32 @@ describe('MapaCorpo', () => {
     expect(aoSelecionar).toHaveBeenCalledWith('b')
   })
 })
+
+describe('MapaCorpo — momento animado', () => {
+  it('não esvazia nada quando a tela não vem de um salvamento', () => {
+    render(<MapaCorpo estados={estados} descansoMinimoDias={28} />)
+
+    expect(screen.getByTestId('zona-a')).toHaveAttribute('data-esvaziando', 'false')
+    expect(screen.queryByTestId('esvaziando-a')).not.toBeInTheDocument()
+  })
+
+  it('esvazia só o local recém-usado, do cheio até o nível novo dele', () => {
+    render(<MapaCorpo estados={estados} descansoMinimoDias={28} esvaziandoId="a" />)
+
+    expect(screen.getByTestId('zona-a')).toHaveAttribute('data-esvaziando', 'true')
+    expect(screen.getByTestId('zona-b')).toHaveAttribute('data-esvaziando', 'false')
+
+    // Preenchimento de 'a' é 1/28 = 0,04; o raio é 9*sqrt(0,04), então a escala
+    // final da bolha que esvazia é sqrt(0,04) = 0,2.
+    const bolha = screen.getByTestId('esvaziando-a')
+    expect(Number(bolha.style.getPropertyValue('--nivel-final'))).toBeCloseTo(0.2, 4)
+  })
+
+  it('ignora um id que não é de nenhum local do usuário', () => {
+    render(<MapaCorpo estados={estados} descansoMinimoDias={28} esvaziandoId="de-outra-pessoa" />)
+
+    for (const id of ['a', 'b', 'c']) {
+      expect(screen.getByTestId(`zona-${id}`)).toHaveAttribute('data-esvaziando', 'false')
+    }
+  })
+})

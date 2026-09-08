@@ -1,5 +1,6 @@
 'use client'
 
+import type { CSSProperties } from 'react'
 import type { EstadoLocal } from '@/dominio/rodizio'
 import type { Zona } from '@/dominio/tipos'
 
@@ -18,9 +19,17 @@ type Props = {
   descansoMinimoDias: number
   selecionadoId?: string
   onSelecionar?: (localId: string) => void
+  /** Só na volta de um salvamento: o local recém-usado esvazia no mapa. */
+  esvaziandoId?: string
 }
 
-export function MapaCorpo({ estados, descansoMinimoDias, selecionadoId, onSelecionar }: Props) {
+export function MapaCorpo({
+  estados,
+  descansoMinimoDias,
+  selecionadoId,
+  onSelecionar,
+  esvaziandoId,
+}: Props) {
   return (
     <div className="mapa">
       <svg
@@ -45,6 +54,7 @@ export function MapaCorpo({ estados, descansoMinimoDias, selecionadoId, onSeleci
             descansoMinimoDias={descansoMinimoDias}
             selecionado={selecionadoId === estado.local.id}
             onSelecionar={onSelecionar}
+            esvaziando={esvaziandoId === estado.local.id}
           />
         ))}
       </svg>
@@ -57,11 +67,13 @@ function ZonaMapa({
   descansoMinimoDias,
   selecionado,
   onSelecionar,
+  esvaziando,
 }: {
   estado: EstadoLocal
   descansoMinimoDias: number
   selecionado: boolean
   onSelecionar?: (localId: string) => void
+  esvaziando: boolean
 }) {
   const { x, y } = POSICAO[estado.local.zona]
   const preenchimento = calcularPreenchimento(estado.diasDescanso, descansoMinimoDias)
@@ -70,6 +82,7 @@ function ZonaMapa({
     'data-testid': `zona-${estado.local.id}`,
     'data-elegivel': String(estado.elegivel),
     'data-preenchimento': String(preenchimento),
+    'data-esvaziando': String(esvaziando),
     'aria-label': descrever(estado),
     className: 'mapa__zona',
   }
@@ -78,6 +91,19 @@ function ZonaMapa({
     <>
       <circle cx={x} cy={y} r="9" className="mapa__anel" />
       <circle cx={x} cy={y} r={9 * Math.sqrt(preenchimento)} className="mapa__nivel" />
+
+      {/* Uma bolha cheia por cima, que encolhe até o nível novo do local. O raio
+          real já é o final, então o desenho não dá salto quando ela termina. */}
+      {esvaziando && (
+        <circle
+          cx={x}
+          cy={y}
+          r="9"
+          className="mapa__esvaziando"
+          data-testid={`esvaziando-${estado.local.id}`}
+          style={{ '--nivel-final': String(Math.sqrt(preenchimento)) } as CSSProperties}
+        />
+      )}
     </>
   )
 

@@ -9,8 +9,15 @@ import { TrilhoCiclo } from '@/ui/TrilhoCiclo'
 import { MapaCorpo } from '@/ui/MapaCorpo'
 import { formatarData, formatarDose } from '@/ui/formato'
 
-export default async function Inicio() {
+export default async function Inicio({
+  searchParams,
+}: {
+  searchParams: Promise<{ salvo?: string | string[] }>
+}) {
   const usuario = await exigirUsuario()
+  const { salvo } = await searchParams
+  // Chegou de um salvamento: é o único momento do app em que algo se move.
+  const recemSalvo = typeof salvo === 'string' ? salvo : undefined
   const [config, locais, aplicacoes] = await Promise.all([
     lerConfiguracao(usuario.id),
     listarLocais(usuario.id),
@@ -38,6 +45,7 @@ export default async function Inicio() {
         diasRestantes={ciclo.diasRestantes}
         progresso={ciclo.progresso}
         atrasada={ciclo.atrasada}
+        reiniciando={recemSalvo !== undefined}
       />
 
       {locais.length === 0 ? (
@@ -47,7 +55,11 @@ export default async function Inicio() {
         </p>
       ) : (
         <>
-          <MapaCorpo estados={estados} descansoMinimoDias={config.descansoMinimoDias} />
+          <MapaCorpo
+            estados={estados}
+            descansoMinimoDias={config.descansoMinimoDias}
+            esvaziandoId={recemSalvo}
+          />
 
           {sugestao && detalheSugerido && (
             <p className="sugestao" data-alerta={sugestao.emAlerta}>

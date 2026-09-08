@@ -81,3 +81,40 @@ describe('TrilhoCiclo', () => {
     ).toBeInTheDocument()
   })
 })
+
+describe('TrilhoCiclo — momento animado', () => {
+  it('não desenha o reinício quando a tela não vem de um salvamento', () => {
+    render(
+      <TrilhoCiclo
+        ultimaEm={ultima}
+        proximaEm={proxima}
+        diasRestantes={2}
+        progresso={5 / 7}
+        atrasada={false}
+      />,
+    )
+
+    expect(screen.queryByTestId('trilho-reinicio')).not.toBeInTheDocument()
+  })
+
+  it('desenha o reinício e recua o marcador da ponta final até a posição de hoje', () => {
+    render(
+      <TrilhoCiclo
+        ultimaEm={ultima}
+        proximaEm={proxima}
+        diasRestantes={7}
+        progresso={0}
+        atrasada={false}
+        reiniciando
+      />,
+    )
+
+    expect(screen.getByTestId('trilho-reinicio')).toBeInTheDocument()
+
+    // O marcador parte da ponta final (98) e chega em 2 + 0 * 96 = 2, então
+    // recua 96 unidades do viewBox.
+    const marcador = screen.getByTestId('marcador-hoje')
+    expect(marcador).toHaveAttribute('data-reiniciando', 'true')
+    expect(marcador.style.getPropertyValue('--recuo')).toBe('96')
+  })
+})

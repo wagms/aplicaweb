@@ -43,5 +43,7 @@ export async function salvarAplicacao(
   revalidatePath('/inicio')
   revalidatePath('/historico')
   revalidatePath('/progresso')
-  redirect('/inicio?salvo=1')
+  // O id do local viaja na URL para a tela inicial saber qual bolha esvaziar.
+  // Só decide animação: um id de outra pessoa simplesmente não casa com nada.
+  redirect(`/inicio?salvo=${analise.data.localId}`)
 }
