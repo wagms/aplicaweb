@@ -456,3 +456,71 @@ textarea {
   border-left: 3px solid var(--alerta);
   padding-left: 0.75rem;
 }
+
+.cabecalho {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.botao-secundario {
+  color: var(--acento);
+  text-decoration: none;
+  border: 1px solid var(--acento);
+  border-radius: var(--raio);
+  padding: 0.45rem 0.8rem;
+  font-size: 0.95rem;
+}
+
+.historico {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1px;
+  background: var(--linha);
+  border-block: 1px solid var(--linha);
+}
+
+.historico__item a {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  padding: 0.85rem 0.5rem;
+  background: var(--fundo);
+  color: inherit;
+  text-decoration: none;
+}
+
+.historico__data {
+  font-family: var(--fonte-titulo);
+  min-width: 9rem;
+}
+
+.historico__detalhe {
+  color: var(--texto-suave);
+}
+
+.excluir {
+  margin-top: 2.5rem;
+  max-width: 32rem;
+}
+
+/* DESVIO do brief (Task 14): o brief literal usa var(--alerta) nas duas regras
+   abaixo, mas --alerta é o âmbar reservado exclusivamente para "local ainda
+   não descansou o mínimo" (ver ruling permanente, Task 9). Afordância de
+   exclusão e botão destrutivo carregam outro significado, então o aviso vem
+   de estrutura e texto (disclosure fechado + frase "Não dá para desfazer"),
+   não de cor. */
+.excluir summary {
+  cursor: pointer;
+  color: var(--texto-suave);
+}
+
+.botao-perigo {
+  background: transparent;
+  color: var(--texto);
+  border: 1px solid var(--linha);
+}
