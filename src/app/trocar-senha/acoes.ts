@@ -51,18 +51,27 @@ export async function trocarSenha(
     return { erro: 'Escolha uma senha diferente da atual.' }
   }
 
-  await prisma.usuario.update({
-    where: { id: sessao.id },
-    data: {
-      senhaHash: await hashSenha(analise.data.senha),
-      precisaTrocarSenha: false,
-    },
-  })
+  const senhaHash = await hashSenha(analise.data.senha)
 
-  // Rotação: toda sessão do usuário cai e este navegador recebe um cookie novo.
-  // Quem estivesse com uma sessão roubada é expulso no ato da troca.
-  await prisma.sessao.deleteMany({ where: { usuarioId: sessao.id } })
-  await criarSessao(sessao.id)
+  // Rotação: toda sessão do usuário cai junto com a gravação da senha nova, na
+  // MESMA transação. Separadas, uma falha no meio deixaria a senha trocada com
+  // as sessões antigas vivas — que é exatamente o cenário que a rotação existe
+  // para fechar.
+  await prisma.$transaction([
+    prisma.usuario.update({
+      where: { id: sessao.id },
+      data: { senhaHash, precisaTrocarSenha: false },
+    }),
+    prisma.sessao.deleteMany({ where: { usuarioId: sessao.id } }),
+  ])
+
+  try {
+    await criarSessao(sessao.id)
+  } catch {
+    // A senha já está trocada e o cookie deste navegador já não vale. Mandar
+    // para o login é o estado recuperável: basta entrar com a senha nova.
+    redirect('/entrar')
+  }
 
   redirect('/inicio')
 }

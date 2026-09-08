@@ -12,7 +12,7 @@ export function RedefinirSenha({ id, nome }: { id: string; nome: string }) {
       <input type="hidden" name="id" value={id} />
 
       <label htmlFor={`senha-${id}`}>Nova senha temporária para {nome}</label>
-      <input id={`senha-${id}`} name="senha" minLength={8} required />
+      <input id={`senha-${id}`} name="senha" type="password" minLength={8} required />
 
       {estado.erro && <p role="alert" className="erro">{estado.erro}</p>}
       {estado.aviso && <p role="status">{estado.aviso}</p>}

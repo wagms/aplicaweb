@@ -63,6 +63,12 @@ export default async function Progresso() {
       )}
 
       <h2 className="secao">Rodízio dos locais</h2>
+      {estados.length === 0 && (
+        <p className="vazio">
+          Nenhum local cadastrado. Cadastre os locais de aplicação em{' '}
+          <Link href="/ajustes">Ajustes</Link>.
+        </p>
+      )}
       <ul className="rodizio">
         {estados.map((estado) => (
           <li key={estado.local.id} data-elegivel={estado.elegivel}>

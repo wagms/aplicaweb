@@ -16,7 +16,7 @@ export function NovaConta() {
       <input id="email" name="email" type="email" required />
 
       <label htmlFor="senha">Senha temporária</label>
-      <input id="senha" name="senha" minLength={8} required />
+      <input id="senha" name="senha" type="password" minLength={8} required />
 
       <label htmlFor="papel">Tipo de conta</label>
       <select id="papel" name="papel" defaultValue="USUARIO">

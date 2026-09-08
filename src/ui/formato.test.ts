@@ -2,7 +2,6 @@ import { describe, it, expect } from 'vitest'
 import {
   formatarContagem,
   formatarData,
-  formatarDataCompleta,
   formatarDose,
   formatarKg,
   formatarNumero,
@@ -16,14 +15,6 @@ describe('formatarData', () => {
   it('usa o fuso de Brasília', () => {
     // 01:00 UTC do dia 7 ainda é 6 de setembro em Brasília
     expect(formatarData(new Date('2026-09-07T01:00:00Z'))).toBe('6 de setembro')
-  })
-})
-
-describe('formatarDataCompleta', () => {
-  it('inclui o dia da semana e o ano', () => {
-    expect(formatarDataCompleta(new Date('2026-09-06T09:00:00-03:00'))).toBe(
-      'domingo, 6 de setembro de 2026',
-    )
   })
 })
 

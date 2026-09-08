@@ -6,20 +6,8 @@ const DATA = new Intl.DateTimeFormat('pt-BR', {
   month: 'long',
 })
 
-const DATA_COMPLETA = new Intl.DateTimeFormat('pt-BR', {
-  timeZone: FUSO,
-  weekday: 'long',
-  day: 'numeric',
-  month: 'long',
-  year: 'numeric',
-})
-
 export function formatarData(data: Date): string {
   return DATA.format(data)
-}
-
-export function formatarDataCompleta(data: Date): string {
-  return DATA_COMPLETA.format(data)
 }
 
 export function formatarNumero(valor: number, casas = 1): string {

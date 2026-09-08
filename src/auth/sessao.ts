@@ -49,9 +49,23 @@ export async function lerSessao(): Promise<UsuarioSessao | null> {
   const token = (await cookies()).get(COOKIE)?.value
   if (!token) return null
 
+  // `select` explícito em vez de `include`: assim o hash da senha não é
+  // carregado para a memória a cada leitura de sessão, que é toda requisição.
   const sessao = await prisma.sessao.findUnique({
     where: { tokenHash: hashToken(token) },
-    include: { usuario: true },
+    select: {
+      expiraEm: true,
+      usuario: {
+        select: {
+          id: true,
+          nome: true,
+          email: true,
+          papel: true,
+          precisaTrocarSenha: true,
+          ativo: true,
+        },
+      },
+    },
   })
 
   if (!sessao || !sessaoValida(sessao, new Date())) return null

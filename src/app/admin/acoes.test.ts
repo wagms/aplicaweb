@@ -11,15 +11,17 @@ describe('ações de administração', () => {
     expect(exportadas.length).toBeGreaterThan(0)
   })
 
+  // A guarda tem que ser a PRIMEIRA espera do corpo, não só aparecer antes de
+  // uma lista conhecida de escritas: uma ação nova que escrevesse por outro
+  // caminho — `prisma.usuario.delete` direto, um helper novo — escaparia de
+  // qualquer lista fixa sem que o teste falhasse.
   it.each(exportadas.map((achado) => [achado[1], achado[0]]))(
-    '%s chama exigirAdmin antes de qualquer escrita',
+    '%s chama exigirAdmin antes de qualquer outra espera',
     (_nome, corpo) => {
       expect(corpo).toContain('await exigirAdmin()')
-      const posicaoGuarda = corpo.indexOf('await exigirAdmin()')
-      const posicaoEscrita = corpo.search(/await (criarUsuario|definirPapel|definirAtivo|redefinirSenha)/)
-      if (posicaoEscrita !== -1) {
-        expect(posicaoGuarda).toBeLessThan(posicaoEscrita)
-      }
+      const esperas = [...corpo.matchAll(/await [\w.$]+\(/g)]
+      expect(esperas.length).toBeGreaterThan(0)
+      expect(esperas[0][0]).toBe('await exigirAdmin(')
     },
   )
 })

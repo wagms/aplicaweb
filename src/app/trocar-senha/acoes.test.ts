@@ -4,6 +4,7 @@ vi.mock('@/dados/prisma', () => ({
   prisma: {
     usuario: { findUniqueOrThrow: vi.fn(), update: vi.fn() },
     sessao: { deleteMany: vi.fn() },
+    $transaction: vi.fn((operacoes: unknown[]) => Promise.all(operacoes)),
   },
 }))
 vi.mock('@/auth/sessao', () => ({ lerSessao: vi.fn(), criarSessao: vi.fn() }))
@@ -98,6 +99,31 @@ describe('trocarSenha', () => {
     const criou = vi.mocked(criarSessao).mock.invocationCallOrder[0]
     expect(gravou).toBeLessThan(apagou)
     expect(apagou).toBeLessThan(criou)
+  })
+
+  it('grava a senha e derruba as sessões na MESMA transação', async () => {
+    await expect(
+      trocarSenha(
+        {},
+        formulario({ senhaAtual: 'atual123', senha: 'novasenha1', confirmacao: 'novasenha1' }),
+      ),
+    ).rejects.toThrow('REDIRECIONOU:/inicio')
+
+    // Fora de uma transação, uma falha entre as duas escritas deixaria a senha
+    // trocada com as sessões antigas ainda válidas.
+    expect(prisma.$transaction).toHaveBeenCalledTimes(1)
+    expect(vi.mocked(prisma.$transaction).mock.calls[0][0]).toHaveLength(2)
+  })
+
+  it('manda para o login, e não para o início, quando a sessão nova falha', async () => {
+    vi.mocked(criarSessao).mockRejectedValue(new Error('banco fora'))
+
+    await expect(
+      trocarSenha(
+        {},
+        formulario({ senhaAtual: 'atual123', senha: 'novasenha1', confirmacao: 'novasenha1' }),
+      ),
+    ).rejects.toThrow('REDIRECIONOU:/entrar')
   })
 
   it('manda para o login quando não há sessão', async () => {
