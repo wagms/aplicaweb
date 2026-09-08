@@ -9,62 +9,47 @@ App web pessoal para acompanhar aplicações de Mounjaro: registro de doses, rod
 
 Em qualquer conflito, o spec vence o plano, e o plano vence o código já escrito.
 
-## Onde o trabalho está (07/09/2026)
+## Onde o trabalho está (08/09/2026)
 
-Branch de trabalho: **`implementacao`** (a partir de `e6cd5ed` em `master`). `master` só tem os documentos.
+**As 19 tarefas do plano estão concluídas e revisadas**, mais uma tarefa 18.5 que o plano não previa: o momento animado, que o spec exige e nenhuma das 19 entregava. O trabalho vive em `master`; a branch `implementacao` foi fundida e apagada.
 
-**Tasks 1 a 4 concluídas e revisadas.** 40 testes verdes, saída limpa, sem avisos.
+- **131 testes verdes**, saída limpa, `npm run build` sem erro.
+- Repositório: **github.com/wagms/aplicaweb**, privado.
+- Em produção na Vercel: **https://aplicaweb-kappa.vercel.app**
 
-| Task | O que entregou | Commit |
-|---|---|---|
-| 1 | Esqueleto Next.js 15 + TypeScript + Vitest, `.gitignore` protegendo segredos | `717e713`, `f1a65ec` |
-| 2 | `src/dominio/datas.ts` e `src/dominio/ciclo.ts` — datas no fuso de Brasília, próxima dose, estado do trilho | `1c6d401` |
-| 3 | `src/dominio/rodizio.ts` — descanso por local, elegibilidade, próximo local | `26ec7ae` |
-| 4 | `src/dominio/peso.ts` — perda na semana, perda total, progresso da meta | `bd9b4f7` |
+A revisão ampla final foi feita por três revisores em paralelo — segurança e dados, domínio e testes, telas e spec. O domínio passou sem nenhum achado Critical ou Important. Tudo que os outros dois acharam foi corrigido ou está registrado como adiado no ledger.
 
-Todo o domínio puro está pronto: funções sem banco e sem React, que é onde mora tudo que pode dar errado de verdade.
+## O que ainda está aberto
 
-## O próximo passo, exato
+1. **A Vercel precisa da variável `DATABASE_URL`** no painel do projeto, marcada para Production, seguida de Redeploy — variável só entra em vigor em deploy novo. Sem ela o login responde "Não foi possível falar com o banco de dados": a página estática renderiza, mas nenhuma consulta funciona. `ADMIN_EMAIL` e `ADMIN_SENHA` **não** precisam ir para a Vercel — só `prisma/seed.ts` as lê, e o seed roda na máquina do Wagner.
+2. Achados Minor adiados, todos no ledger com o motivo de cada adiamento.
 
-**Task 5 — banco de dados, esquema e seed do administrador.** Está bloqueada esperando uma credencial que só o Wagner pode criar.
+## Configuração local
 
-Para desbloquear:
+`.env.local` na raiz, não versionado (coberto pelo `.gitignore`), com `DATABASE_URL`, `ADMIN_EMAIL` e `ADMIN_SENHA`. O modelo está em `.env.local.exemplo`. A senha do administrador é temporária de propósito: o seed marca `precisaTrocarSenha` e o primeiro login leva direto para a troca. No banco fica só o hash Argon2.
 
-1. Wagner cria um projeto Postgres gratuito na **Neon** (ou outro provedor; se não for Postgres, muda o `provider` no `schema.prisma`).
-2. Ele fornece a connection string.
-3. Criar `.env.local` na raiz — **não versionado**, já coberto pelo `.gitignore`:
+## O ledger
 
-```
-DATABASE_URL="<string de conexão>"
-ADMIN_EMAIL="wagnergomesjunior45@gmail.com"
-ADMIN_SENHA="admin123"
-```
-
-`ADMIN_SENHA` é temporária de propósito: o seed marca `precisaTrocarSenha`, e o primeiro login leva direto para a troca. No banco fica só o hash Argon2.
-
-Depois disso, seguir o plano da Task 5 em diante, na ordem. Nenhuma tarefa da 5 à 19 pode rodar antes da 5 — todas dependem do banco, direta ou indiretamente.
-
-## Como retomar a execução
-
-O plano está sendo executado com a skill **superpowers:subagent-driven-development**: um subagente implementador por tarefa, uma revisão de tarefa depois de cada uma, e uma revisão ampla no fim.
-
-O ledger com todo o progresso, os rulings tomados e os achados adiados está em:
+O plano foi executado com a skill **superpowers:subagent-driven-development**. O registro completo — progresso, rulings tomados e achados adiados — está em:
 
 ```
 .superpowers/sdd/2026-09-07-aplicaweb/progress.md
 ```
 
-**Leia o ledger antes de qualquer coisa.** Ele é o mapa de recuperação: linhas `Task <N>: complete` marcam tarefas prontas que não devem ser redespachadas, e as linhas `Ruling:` registram decisões já tomadas que não devem ser reabertas sem motivo.
+Ele não é versionado (`.superpowers/` está no `.gitignore`), mas é o mapa de recuperação: as linhas `Ruling:` registram decisões já tomadas, que não devem ser reabertas sem motivo novo.
 
 ## Decisões que o código não conta sozinho
 
-Cinco rulings do preflight já valem e não estão no plano original:
+Rulings que valem e não estão no plano original:
 
-1. **O trabalho corre na branch `implementacao`, não num worktree.** O repositório é novo e um worktree dentro do OneDrive dobraria a sincronização de `node_modules`.
-2. **`esquemaAplicacao` não pode morar em arquivo `'use server'`.** Um módulo de server action só exporta funções assíncronas; o schema Zod vive em `src/app/(app)/registrar/esquema.ts`, importado pelos três arquivos de ação que o usam.
-3. **`listarLocais` devolve `LocalComEstado = LocalRegistro & { ativo: boolean }`.** Sem isso a tela de Ajustes não tem como marcar corretamente o checkbox "Em uso" — o código original do plano mostraria todo local como ativo.
-4. **`lerConfiguracaoAtual` não será escrita.** O plano a exporta na Task 17 e nenhuma tela a chama.
-5. **O teste de escopo por usuário checa proximidade, não formatação.** Toda ocorrência de `prisma.<modelo>.<método>(` precisa ter `usuarioId` nos 400 caracteres seguintes — o regex original do plano dependia da indentação do Prettier.
+1. **Nada de tipo ou constante exportado de arquivo `'use server'`.** Um módulo de server action só exporta funções assíncronas. Por isso o schema Zod mora em `src/app/(app)/registrar/esquema.ts`, `EstadoPreferencias` em `Preferencias.tsx` e `EstadoConta` em `src/app/admin/estado.ts`.
+2. **`listarLocais` devolve `LocalComEstado = LocalRegistro & { ativo: boolean }`.** Sem isso a tela de Ajustes não tem como marcar corretamente o checkbox "Em uso" — o código original do plano mostraria todo local como ativo.
+3. **`lerConfiguracaoAtual` não existe.** O plano a exportava e nenhuma tela a chamava.
+4. **O teste de escopo por usuário lê o argumento da própria chamada**, não uma janela de caracteres — a janela antiga aceitava a palavra `usuarioId` vinda de um comentário vizinho. Ele cobre também as escritas via `tx` dentro de `$transaction`, exigindo leitura anterior filtrada por `usuarioId` na mesma função.
+5. **O teste de guarda do admin exige `await exigirAdmin()` como a PRIMEIRA espera do corpo**, em vez de comparar com uma lista fixa de nomes de escrita — uma ação nova que escrevesse por outro caminho escapava da lista em silêncio.
+6. **`trocarSenha` exige a senha atual sempre**, inclusive na troca obrigatória, e grava a senha nova junto com a queda de todas as sessões do usuário **na mesma transação**. Separadas, uma falha no meio deixaria a senha trocada com as sessões antigas vivas.
+7. **O âmbar do tema claro é `#A2571A`, não `#B5651D`.** O anterior dava 3,78:1 sobre o fundo claro, abaixo dos 4,5:1 que o WCAG AA exige para texto — e o tom é usado como texto. O spec foi atualizado.
+8. **A navegação tem cinco itens, não os quatro do spec original.** Sem `Histórico` na barra a tela não tem como ser alcançada. O spec foi atualizado.
 
 Além disso, a Task 1 renomeou `vitest.config.ts` para **`vitest.config.mts`** (com `import.meta.dirname` no lugar de `__dirname`) para eliminar um aviso do config loader. Não recriar o arquivo `.ts`.
 
@@ -83,7 +68,7 @@ Valem para todo código novo, em qualquer tarefa:
 
 ### Visual
 
-Um único momento animado no app inteiro (salvar aplicação). Sem animação de entrada em cartões nem transição em hover. Âmbar (`#B5651D` claro / `#E39A4E` escuro) é exclusivo de "local ainda não descansou o mínimo" — nenhum outro uso. Tipografia: Bricolage Grotesque em números e títulos, Archivo em texto. Nunca caixa alta espaçada como rótulo.
+Um único momento animado no app inteiro: ao salvar uma aplicação, o local escolhido esvazia no mapa e o trilho reinicia. Ele só roda na volta de `/registrar`, disparado pelo `?salvo=<localId>` na URL. Fora disso, sem animação de entrada em cartões e sem transição em hover. Âmbar (`#A2571A` claro / `#E39A4E` escuro) é exclusivo de "local ainda não descansou o mínimo" — nenhum outro uso. Tipografia: Bricolage Grotesque em números e títulos, Archivo em texto. Nunca caixa alta espaçada como rótulo.
 
 ## Comandos
 
@@ -91,18 +76,19 @@ Um único momento animado no app inteiro (salvar aplicação). Sem animação de
 npm run dev          # servidor de desenvolvimento
 npm test             # suíte completa (Vitest)
 npm run build        # build de produção — erro de tipo aqui é falha, não aviso
-npm run db:migrate   # migração do Prisma (a partir da Task 5)
-npm run db:seed      # cria o administrador (a partir da Task 5)
+npm run db:migrate   # migração do Prisma
+npm run db:seed      # cria o administrador
 ```
 
 ## Estrutura
 
 ```
 src/
-  dominio/   funções puras: datas, ciclo, rodizio, peso, tipos   [PRONTO]
-  dados/     consultas Prisma, sempre por usuarioId              [Task 8]
-  auth/      senha Argon2, sessão em cookie, guardas de papel    [Tasks 6-7]
-  app/       rotas e telas                                       [Tasks 9-18]
-  ui/        trilho do ciclo, mapa do corpo, gráfico, formatação [Tasks 9-11,13,16]
-prisma/      schema.prisma, seed.ts                              [Task 5]
+  dominio/   funções puras: datas, ciclo, rodizio, peso, tipos
+  dados/     consultas Prisma, sempre por usuarioId
+  auth/      senha Argon2, sessão em cookie, guardas de papel
+  app/       rotas e telas
+  ui/        trilho do ciclo, mapa do corpo, gráfico, formatação
+prisma/      schema.prisma, seed.ts
+public/      manifest.json, sw.js, ícones do PWA
 ```
