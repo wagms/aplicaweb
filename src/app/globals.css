@@ -524,3 +524,29 @@ textarea {
   color: var(--texto);
   border: 1px solid var(--linha);
 }
+
+/* ==========================================================================
+   Lançamento de histórico anterior em sequência
+   ========================================================================== */
+
+.lancar__ajuda,
+.lancar__contador {
+  color: var(--texto-suave);
+}
+
+.lancar {
+  display: grid;
+  gap: 2rem;
+  align-items: start;
+}
+
+.lancar__mapa h2 {
+  font-size: 1.1rem;
+  margin-bottom: 0.75rem;
+}
+
+@media (min-width: 60rem) {
+  .lancar {
+    grid-template-columns: minmax(0, 32rem) minmax(0, 18rem);
+  }
+}
