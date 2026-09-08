@@ -1,0 +1,77 @@
+import Link from 'next/link'
+import { exigirUsuario } from '@/auth/guarda'
+import { lerConfiguracao } from '@/dados/configuracao'
+import { listarLocais } from '@/dados/locais'
+import { listarAplicacoesDetalhadas } from '@/dados/aplicacoes'
+import { estadoCiclo } from '@/dominio/ciclo'
+import { estadoLocais, proximoLocal } from '@/dominio/rodizio'
+import { TrilhoCiclo } from '@/ui/TrilhoCiclo'
+import { MapaCorpo } from '@/ui/MapaCorpo'
+import { formatarData, formatarDose } from '@/ui/formato'
+
+export default async function Inicio() {
+  const usuario = await exigirUsuario()
+  const [config, locais, aplicacoes] = await Promise.all([
+    lerConfiguracao(usuario.id),
+    listarLocais(usuario.id),
+    listarAplicacoesDetalhadas(usuario.id),
+  ])
+
+  const agora = new Date()
+  const ciclo = estadoCiclo(aplicacoes, config.frequenciaDias, agora)
+
+  // O rodízio é avaliado na data da próxima dose: um local que hoje tem 25 dias
+  // já estará liberado quando a dose chegar.
+  const referencia = ciclo.proxima ?? agora
+  const estados = estadoLocais(locais, aplicacoes, referencia, config.descansoMinimoDias)
+  const sugestao = proximoLocal(estados)
+  const detalheSugerido = estados.find((e) => e.local.id === sugestao?.local.id)
+  const ultima = aplicacoes[0] ?? null
+
+  return (
+    <>
+      <h1 className="inicio__saudacao">Olá, {usuario.nome.split(' ')[0]}</h1>
+
+      <TrilhoCiclo
+        ultimaEm={ciclo.ultima?.aplicadaEm ?? null}
+        proximaEm={ciclo.proxima}
+        diasRestantes={ciclo.diasRestantes}
+        progresso={ciclo.progresso}
+        atrasada={ciclo.atrasada}
+      />
+
+      {locais.length === 0 ? (
+        <p className="vazio">
+          Cadastre seus locais de aplicação em <Link href="/ajustes">Ajustes</Link> para o
+          rodízio começar.
+        </p>
+      ) : (
+        <>
+          <MapaCorpo estados={estados} descansoMinimoDias={config.descansoMinimoDias} />
+
+          {sugestao && detalheSugerido && (
+            <p className="sugestao" data-alerta={sugestao.emAlerta}>
+              Próximo local: <strong>{sugestao.local.nome}</strong>
+              {detalheSugerido.diasDescanso === null
+                ? ', ainda não usado'
+                : `, parado há ${detalheSugerido.diasDescanso} dias`}
+              {sugestao.emAlerta && '. Nenhum local completou o descanso mínimo.'}
+            </p>
+          )}
+        </>
+      )}
+
+      <Link href="/registrar" className="botao-principal">
+        Registrar aplicação
+      </Link>
+
+      {ultima && (
+        <p className="ultima">
+          Última: {formatarDose(ultima.doseMg)} no {ultima.localNome} em{' '}
+          {formatarData(ultima.aplicadaEm)}.{' '}
+          <Link href={`/historico/${ultima.id}`}>Editar</Link>
+        </p>
+      )}
+    </>
+  )
+}

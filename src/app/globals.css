@@ -369,3 +369,42 @@ textarea {
   stroke: var(--texto);
   stroke-width: 3;
 }
+
+/* ==========================================================================
+   Tela Início — saudação, sugestão de próximo local e atalho de registro
+   ========================================================================== */
+
+.inicio__saudacao {
+  margin-bottom: 1.5rem;
+}
+
+.sugestao {
+  text-align: center;
+  max-width: 32rem;
+  margin: 1rem auto 1.5rem;
+}
+
+.sugestao[data-alerta='true'] {
+  color: var(--alerta);
+}
+
+.botao-principal {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  background: var(--acento);
+  color: var(--acento-contraste);
+  border-radius: var(--raio);
+  padding: 0.9rem 1.25rem;
+  max-width: 32rem;
+  margin: 0 auto;
+  font-size: 1.05rem;
+}
+
+.ultima,
+.vazio {
+  text-align: center;
+  color: var(--texto-suave);
+  max-width: 32rem;
+  margin: 1rem auto 0;
+}
