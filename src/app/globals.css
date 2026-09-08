@@ -151,10 +151,17 @@ textarea {
    Tela de login
    ========================================================================== */
 
+/* Entrar e trocar senha são telas de uma coisa só: centralizadas na janela em
+   vez de penduradas no topo. svh, não vh, porque no celular a barra do
+   navegador entra e sai e vh conta a janela sem ela. */
 .entrar {
   max-width: 26rem;
   margin: 0 auto;
   padding: 3rem 1.25rem;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .entrar__linha {
