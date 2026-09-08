@@ -550,3 +550,83 @@ textarea {
     grid-template-columns: minmax(0, 32rem) minmax(0, 18rem);
   }
 }
+
+.grafico {
+  width: 100%;
+  max-width: 40rem;
+  height: auto;
+  margin-bottom: 1.5rem;
+}
+
+.grafico__linha {
+  fill: none;
+  stroke: var(--acento);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.grafico__ponto {
+  fill: var(--acento);
+}
+
+.grafico__meta {
+  stroke: var(--texto-suave);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+.numeros {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0 0 1.5rem;
+  max-width: 40rem;
+}
+
+.numeros dt {
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+.numeros dd {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-size: 1.5rem;
+}
+
+.destaque {
+  color: var(--acento);
+}
+
+.secao {
+  font-size: 1.15rem;
+  margin: 2rem 0 0.75rem;
+}
+
+.rodizio {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.4rem;
+  max-width: 40rem;
+}
+
+.rodizio li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--linha);
+  color: var(--texto-suave);
+}
+
+.rodizio li[data-elegivel='false'] {
+  color: var(--alerta);
+}
+
+@media (min-width: 40rem) {
+  .numeros {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
