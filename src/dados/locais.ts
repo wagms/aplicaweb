@@ -1,5 +1,5 @@
 import { prisma } from './prisma'
-import type { LocalRegistro, Zona } from '@/dominio/tipos'
+import type { LocalRegistro } from '@/dominio/tipos'
 
 export type LocalComEstado = LocalRegistro & { ativo: boolean }
 
@@ -12,12 +12,12 @@ export async function listarLocais(
     orderBy: { ordem: 'asc' },
   })
 
-  return registros.map(({ id, nome, zona, ordem, ativo }) => ({ id, nome, zona, ordem, ativo }))
+  return registros.map(({ id, nome, ordem, ativo }) => ({ id, nome, ordem, ativo }))
 }
 
 export async function criarLocal(
   usuarioId: string,
-  dados: { nome: string; zona: Zona },
+  dados: { nome: string },
 ): Promise<void> {
   const ultimo = await prisma.local.findFirst({
     where: { usuarioId },
@@ -26,14 +26,14 @@ export async function criarLocal(
   })
 
   await prisma.local.create({
-    data: { usuarioId, nome: dados.nome, zona: dados.zona, ordem: (ultimo?.ordem ?? 0) + 1 },
+    data: { usuarioId, nome: dados.nome, ordem: (ultimo?.ordem ?? 0) + 1 },
   })
 }
 
 export async function atualizarLocal(
   usuarioId: string,
   localId: string,
-  dados: { nome: string; zona: Zona; ativo: boolean },
+  dados: { nome: string; ativo: boolean },
 ): Promise<void> {
   // updateMany com usuarioId no where: id de outro dono simplesmente não casa.
   await prisma.local.updateMany({

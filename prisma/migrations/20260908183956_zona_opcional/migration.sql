@@ -1,0 +1,2 @@
+-- AlterTable
+ALTER TABLE "Local" ALTER COLUMN "zona" DROP NOT NULL;

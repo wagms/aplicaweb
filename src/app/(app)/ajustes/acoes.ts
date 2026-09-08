@@ -8,15 +8,6 @@ import { apagarLocal, atualizarLocal, criarLocal } from '@/dados/locais'
 import type { EstadoPreferencias } from './Preferencias'
 import type { EstadoLocal } from './estado'
 
-const ZONAS = [
-  'BRACO_ESQ',
-  'BRACO_DIR',
-  'ABDOMEN_ESQ',
-  'ABDOMEN_DIR',
-  'COXA_ESQ',
-  'COXA_DIR',
-] as const
-
 const numeroOpcional = z
   .union([z.literal(''), z.coerce.number().positive('Informe um peso maior que zero.')])
   .transform((valor) => (valor === '' ? null : valor))
@@ -64,12 +55,11 @@ export async function salvarPreferencias(
 
 const esquemaLocal = z.object({
   nome: z.string().trim().min(2, 'Dê um nome ao local.').max(60),
-  zona: z.enum(ZONAS),
 })
 
 export async function adicionarLocal(dados: FormData): Promise<void> {
   const usuario = await exigirUsuario()
-  const analise = esquemaLocal.safeParse({ nome: dados.get('nome'), zona: dados.get('zona') })
+  const analise = esquemaLocal.safeParse({ nome: dados.get('nome') })
   if (!analise.success) return
 
   await criarLocal(usuario.id, analise.data)
@@ -80,7 +70,7 @@ export async function adicionarLocal(dados: FormData): Promise<void> {
 export async function salvarLocal(dados: FormData): Promise<void> {
   const usuario = await exigirUsuario()
   const id = z.string().min(1).safeParse(dados.get('id'))
-  const analise = esquemaLocal.safeParse({ nome: dados.get('nome'), zona: dados.get('zona') })
+  const analise = esquemaLocal.safeParse({ nome: dados.get('nome') })
   if (!id.success || !analise.success) return
 
   await atualizarLocal(usuario.id, id.data, {

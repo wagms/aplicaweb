@@ -1,36 +1,15 @@
 import type { LocalComEstado } from '@/dados/locais'
-import type { Zona } from '@/dominio/tipos'
 import { adicionarLocal, salvarLocal } from './acoes'
 import { ApagarLocal } from './ApagarLocal'
-
-const ROTULO_ZONA: Record<Zona, string> = {
-  BRACO_ESQ: 'Braço esquerdo',
-  BRACO_DIR: 'Braço direito',
-  ABDOMEN_ESQ: 'Abdômen esquerdo',
-  ABDOMEN_DIR: 'Abdômen direito',
-  COXA_ESQ: 'Coxa esquerda',
-  COXA_DIR: 'Coxa direita',
-}
-
-function CampoZona({ valor }: { valor?: Zona }) {
-  return (
-    <select name="zona" defaultValue={valor} aria-label="Região no corpo" required>
-      {Object.entries(ROTULO_ZONA).map(([zona, rotulo]) => (
-        <option key={zona} value={zona}>
-          {rotulo}
-        </option>
-      ))}
-    </select>
-  )
-}
 
 export function Locais({ locais }: { locais: LocalComEstado[] }) {
   return (
     <section>
       <h2 className="secao">Locais de aplicação</h2>
       <p className="ajuda">
-        A região escolhida diz onde o local acende no mapa do corpo. O nome pode ser mais
-        específico que ela.
+        Dê o nome que você usa de verdade — &ldquo;coxa direita, mais acima&rdquo; vale mais que
+        uma categoria. Desmarcar &ldquo;Em uso&rdquo; tira o local do rodízio sem apagar o
+        histórico.
       </p>
 
       <ul className="locais-ajustes">
@@ -45,7 +24,7 @@ export function Locais({ locais }: { locais: LocalComEstado[] }) {
                 minLength={2}
                 required
               />
-              <CampoZona valor={local.zona} />
+
               <div className="locais-ajustes__acoes">
                 <label className="ativo">
                   <input type="checkbox" name="ativo" defaultChecked={local.ativo} />
@@ -71,7 +50,6 @@ export function Locais({ locais }: { locais: LocalComEstado[] }) {
           minLength={2}
           required
         />
-        <CampoZona />
         <button type="submit">Adicionar local</button>
       </form>
     </section>

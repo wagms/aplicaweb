@@ -1,9 +1,9 @@
 import { describe, it, expect } from 'vitest'
 import { estadoLocais, proximoLocal } from './rodizio'
-import type { AplicacaoRegistro, LocalRegistro, Zona } from './tipos'
+import type { AplicacaoRegistro, LocalRegistro } from './tipos'
 
-function local(id: string, ordem: number, zona: Zona = 'ABDOMEN_ESQ'): LocalRegistro {
-  return { id, nome: `Local ${id}`, zona, ordem }
+function local(id: string, ordem: number): LocalRegistro {
+  return { id, nome: `Local ${id}`, ordem }
 }
 
 function aplicacao(localId: string, iso: string): AplicacaoRegistro {

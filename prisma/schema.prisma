@@ -65,7 +65,10 @@ model Local {
   id        String  @id @default(cuid())
   usuarioId String
   nome      String
-  zona      Zona
+  /// Sem uso desde 08/09/2026: o mapa do corpo saiu e o campo saiu do
+  /// formulario. Mantida opcional em vez de derrubada, para nao destruir o
+  /// que ja estava gravado.
+  zona      Zona?
   ativo     Boolean @default(true)
   ordem     Int
 
