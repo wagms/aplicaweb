@@ -3,8 +3,11 @@ import { readFileSync, readdirSync } from 'node:fs'
 import path from 'node:path'
 
 const PASTA = path.resolve(__dirname)
+// usuarios.ts administra contas, não dados de saúde: é a única exceção à regra
+// de escopo por usuário, e quem a protege é o teste de exigirAdmin em src/app/admin.
+const EXCECOES = ['prisma.ts', 'usuarios.ts']
 const ARQUIVOS = readdirSync(PASTA).filter(
-  (nome) => nome.endsWith('.ts') && !nome.endsWith('.test.ts') && nome !== 'prisma.ts',
+  (nome) => nome.endsWith('.ts') && !nome.endsWith('.test.ts') && !EXCECOES.includes(nome),
 )
 
 describe('camada de dados', () => {
