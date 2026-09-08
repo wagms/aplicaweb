@@ -5,6 +5,7 @@ import { listarLocais } from '@/dados/locais'
 import { listarAplicacoesDetalhadas } from '@/dados/aplicacoes'
 import { estadoCiclo } from '@/dominio/ciclo'
 import { estadoLocais, proximoLocal } from '@/dominio/rodizio'
+import { ReguaSemana } from '@/ui/ReguaSemana'
 import { TrilhoCiclo } from '@/ui/TrilhoCiclo'
 import { MapaCorpo } from '@/ui/MapaCorpo'
 import { formatarData, formatarDose } from '@/ui/formato'
@@ -39,6 +40,12 @@ export default async function Inicio({
     <>
       <h1 className="inicio__saudacao">Olá, {usuario.nome.split(' ')[0]}</h1>
 
+      <ReguaSemana
+        hoje={agora}
+        proximaEm={ciclo.proxima}
+        ultimaEm={ciclo.ultima?.aplicadaEm ?? null}
+      />
+
       <TrilhoCiclo
         ultimaEm={ciclo.ultima?.aplicadaEm ?? null}
         proximaEm={ciclo.proxima}
@@ -62,13 +69,16 @@ export default async function Inicio({
           />
 
           {sugestao && detalheSugerido && (
-            <p className="sugestao" data-alerta={sugestao.emAlerta}>
-              Próximo local: <strong>{sugestao.local.nome}</strong>
-              {detalheSugerido.diasDescanso === null
-                ? ', ainda não usado'
-                : `, parado há ${detalheSugerido.diasDescanso} dias`}
-              {sugestao.emAlerta && '. Nenhum local completou o descanso mínimo.'}
-            </p>
+            <div className="sugestao" data-alerta={sugestao.emAlerta}>
+              <span className="rotulo">Próximo local</span>
+              <strong>{sugestao.local.nome}</strong>
+              <span className="sugestao__detalhe">
+                {detalheSugerido.diasDescanso === null
+                  ? 'ainda não usado'
+                  : `parado há ${detalheSugerido.diasDescanso} dias`}
+                {sugestao.emAlerta && ' · nenhum local completou o descanso mínimo'}
+              </span>
+            </div>
           )}
         </>
       )}
