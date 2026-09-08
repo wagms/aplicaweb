@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { z } from 'zod'
 import { exigirUsuario } from '@/auth/guarda'
 import { lerConfiguracao } from '@/dados/configuracao'
 import { listarLocais } from '@/dados/locais'
@@ -15,7 +16,9 @@ export default async function LancarHistorico({
   searchParams: Promise<{ lancadas?: string }>
 }) {
   const { lancadas } = await searchParams
-  const contador = Number(lancadas ?? 0) || 0
+  // Mesmo endurecimento que acoes.ts aplica ao campo oculto: a query string é entrada não
+  // confiável, e `Number(...) || 0` deixava passar negativo (-5 é truthy) e Infinity (1e300).
+  const contador = z.coerce.number().int().min(0).catch(0).parse(lancadas ?? 0)
 
   const usuario = await exigirUsuario()
   const [config, locais, aplicacoes, detalhadas] = await Promise.all([
