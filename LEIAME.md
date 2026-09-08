@@ -8,7 +8,7 @@ próxima dose e progresso de peso.
 1. `npm install`
 2. Copiar `.env.local.exemplo` para `.env.local` e preencher `DATABASE_URL`,
    `ADMIN_EMAIL` e `ADMIN_SENHA`.
-3. `npx prisma migrate dev`
+3. `npm run db:migrate`
 4. `npm run db:seed` — cria o administrador com senha temporária.
 5. `npm run dev`
 
