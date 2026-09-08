@@ -29,6 +29,12 @@ export function GraficoPeso({ pesagens, pesoMetaKg }: Props) {
   const maximo = Math.max(...candidatos)
   const amplitude = maximo - minimo || 1
 
+  // Posicionamento no eixo X: fração contínua de um intervalo de tempo, não contagem de
+  // dias-calendário. `diasEntre` não se aplica aqui — ele quantizaria em baldes de dia e
+  // faria duas pesagens do mesmo dia colidirem no mesmo `x`. A subtração é entre dois
+  // instantes UTC (epoch em milissegundos), exata e independente de fuso horário; a
+  // constraint sobre "nunca subtrair milissegundos" vale para contagem de dias (descanso,
+  // ciclo, elegibilidade), não para esta proporção.
   const inicio = ordenadas[0].medidaEm.getTime()
   const fim = ordenadas[ordenadas.length - 1].medidaEm.getTime()
   const duracao = fim - inicio || 1
