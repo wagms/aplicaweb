@@ -12,10 +12,19 @@ export default function TrocarSenha() {
     <main className="entrar">
       <h1>Defina sua senha</h1>
       <p className="entrar__linha">
-        Sua senha atual é temporária. Escolha uma nova para continuar.
+        Digite sua senha atual e escolha uma nova para continuar.
       </p>
 
       <form action={acao} className="formulario">
+        <label htmlFor="senhaAtual">Senha atual</label>
+        <input
+          id="senhaAtual"
+          name="senhaAtual"
+          type="password"
+          autoComplete="current-password"
+          required
+        />
+
         <label htmlFor="senha">Nova senha</label>
         <input
           id="senha"
