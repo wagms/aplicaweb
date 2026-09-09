@@ -41,7 +41,7 @@ export function Preferencias({ config }: { config: Configuracao }) {
         id="pesoInicialKg"
         name="pesoInicialKg"
         type="number"
-        step="0.1"
+        step="0.01"
         defaultValue={config.pesoInicialKg ?? ''}
       />
 
@@ -50,7 +50,7 @@ export function Preferencias({ config }: { config: Configuracao }) {
         id="pesoMetaKg"
         name="pesoMetaKg"
         type="number"
-        step="0.1"
+        step="0.01"
         defaultValue={config.pesoMetaKg ?? ''}
       />
 

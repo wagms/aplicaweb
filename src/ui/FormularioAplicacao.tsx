@@ -122,7 +122,7 @@ export function FormularioAplicacao({
         id="pesoKg"
         name="pesoKg"
         type="number"
-        step="0.1"
+        step="0.01"
         min="20"
         defaultValue={iniciais.pesoKg ?? ''}
       />

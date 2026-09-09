@@ -31,6 +31,12 @@ describe('formatarDose e formatarKg', () => {
     expect(formatarDose(12.5)).toBe('12,5 mg')
     expect(formatarKg(1.8)).toBe('1,8 kg')
   })
+
+  it('mostra as duas casas que a balança dá no peso', () => {
+    expect(formatarKg(86.95)).toBe('86,95 kg')
+    expect(formatarKg(86.9)).toBe('86,9 kg')
+    expect(formatarKg(87)).toBe('87 kg')
+  })
 })
 
 describe('formatarContagem', () => {

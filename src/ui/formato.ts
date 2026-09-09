@@ -18,8 +18,10 @@ export function formatarDose(doseMg: number): string {
   return `${formatarNumero(doseMg)} mg`
 }
 
+// Duas casas: é o que a balança dá (86,95) e é a precisão em que `resumoPeso` arredonda.
+// Com uma casa só, 86,95 aparecia como "87 kg" e o registro parecia ter sido perdido.
 export function formatarKg(valor: number): string {
-  return `${formatarNumero(valor)} kg`
+  return `${formatarNumero(valor, 2)} kg`
 }
 
 export function formatarContagem(diasRestantes: number): string {
