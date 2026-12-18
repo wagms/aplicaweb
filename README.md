@@ -76,3 +76,7 @@ Deploy na Vercel. Só a `DATABASE_URL` precisa estar nas variáveis de ambiente 
 ---
 
 Mais detalhes de uso e de operação em [LEIAME.md](LEIAME.md).
+
+## Licença
+
+Distribuído sob a licença [MIT](LICENSE).
