@@ -938,8 +938,8 @@ Criar um projeto Postgres gratuito em `https://neon.tech` e copiar a string de c
 
 ```
 DATABASE_URL="<a string de conexão da Neon>"
-ADMIN_EMAIL="wagnergomesjunior45@gmail.com"
-ADMIN_SENHA="admin123"
+ADMIN_EMAIL="voce@exemplo.com"
+ADMIN_SENHA="troque-no-primeiro-acesso"
 ```
 
 `ADMIN_SENHA` é temporária: o seed marca `precisaTrocarSenha`, e o primeiro login exige a definitiva.
